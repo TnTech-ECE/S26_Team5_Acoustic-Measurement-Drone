@@ -4,18 +4,45 @@
 
 &nbsp; &nbsp; &nbsp; &nbsp; The Electronic Acoustic Gathering and Logging Equipment (EAGLE) project was developed to improve the efficiency of acoustic data collection in stadiums and performance venues. The original design consisted of an autonomous drone capable of collecting and transmitting acoustic data while navigating predefined measurement locations. During development, the measurement strategy shifted toward landing at each location before collecting acoustic data. This approach is intended to eliminate propeller-generated noise during measurements by stopping the motors and to reduce the need for onboard digital filtering. Consequently, positional accuracy became a more important aspect of the final design.
 
-The experimental analysis focuses on two critical aspects of the revised design: autonomous positional accuracy and acoustic data acquisition. These directly affect the ability to gather useful acoustic measurements at specified locations. Flight endurance is included as a supporting consideration because it limits the number of measurement locations that can be reached. Separate experiments for each subsystem are not necessary for this evaluation; unverified system capabilities are identified as limitations rather than presented as experimental results.
+&nbsp; &nbsp; &nbsp; &nbsp; A second design change affected navigation. During flight testing, the Holybro M8N GPS module (u-blox NEO-M8N) reported position changes of 2–6 m while the aircraft was stationary, which is far larger than the ±0.5 m waypoint requirement. The final configuration therefore navigates using a MicoAir MTF-01P sensor, which combines a downward optical-flow camera with a downward rangefinder. The ArduPilot EKF uses optical flow for horizontal velocity and the rangefinder as its primary height source. GPS is retained only as an independent speed check that commands a landing if the flow-based estimate disagrees with it. The MTF-01P replaced the Holybro H-Flow specified in the detailed design, and the flight controller is a Pixhawk 2.4.8 running ArduCopter 4.7.1. Flight tests were commanded from a laptop through custom Python scripts (pymavlink) over a Holybro SiK 915 MHz telemetry radio. The same commands, parameters and safety rules were then carried into the EAGLENest software on the handheld controller.
+
+&nbsp; &nbsp; &nbsp; &nbsp; The experimental analysis consists of five experiments and two supporting evaluations, each traced to a requirement from the conceptual or detailed design:
+
+- **E1 – Autonomous position accuracy:** landing error after commanded point-to-point flights, before and after recalibration of the optical-flow scale.
+- **E2 – Position hold, optical flow versus GPS:** horizontal stability while hovering under each navigation source.
+- **E3 – LiDAR obstacle detection:** directional correctness and detection performance of the RPLIDAR C1.
+- **E4 – Frame vibration and durability:** onboard vibration levels across all logged flights and structural survival of repeated tip-overs.
+- **E5 – Acoustic acquisition and propeller noise:** wireless audio acquisition into Smaart and characterization of propulsion noise.
+- **Supporting evaluations:** flight endurance and a demonstration of the radio link-loss failsafe.
 
 ## Designing Experiments
 
-| Experiment | Critical requirement | Evaluation method |
-|---|---|---|
-| E1 – Position accuracy | Repeatable autonomous travel to measurement locations | Two-dimensional endpoint error before and after recalibration |
-| E2 – Acoustic acquisition | Wireless audio acquisition and characterization of propeller noise | Smaart frequency-domain measurements at 50% and 80% throttle |
+### Requirements Traceability
 
-The two experiments were selected to address the revised customer objective. The conceptual design also specifies a waypoint accuracy of ±0.5 m, although the landing-specific accuracy objective was established later with the theoretical customer. The original waypoint metric is retained as a reference, not represented as an approved landing tolerance.
+| Requirement (source) | Experiment | Measured quantity | Acceptance criterion |
+|---|---|---|---|
+| Navigate to each predefined waypoint with ±0.5 m positional accuracy (Internal Components) | E1 | Radial landing error (ft, m); along-track scale error (%) | Radial error ≤ 0.5 m (1.64 ft). This waypoint tolerance is used as the reference until a landing-specific tolerance is approved. |
+| Execute a predefined route without manual input during flight (Internal Components) | E1 | Completion of commanded route with no pilot input | All non-excluded trials complete autonomously |
+| Maintain stable hover at each measurement location; support position hold without reliance on GPS (Internal Components) | E2 | Horizontal position deviation during hold (m): SD and RMS | Optical-flow hold within ±0.5 m; optical-flow position variance significantly lower than GPS (F-test, α = 0.05) |
+| Continuous 360° scanning; directional obstacle response; detect obstacles within 6 m; maintain 3 m horizontal standoff (Internal Components) | E3 | Reported sector versus true direction; detection range (m); per-sector detection rate | Each sector reports obstacles in the correct direction; detection rate and range reported with confidence intervals; standoff assessed separately |
+| Minimize vibration transmission; maintain stiffness for stable flight; demonstrate durability under repeated operation (Frame) | E4 | Vibration level (m/s²) on x, y, z; accelerometer clipping count; structural damage after tip-overs | Vibration below 30 m/s² (ArduPilot guidance) on every flight; zero clipping; no structural failure |
+| Capture and transmit a continuous audio signal for analysis in Smaart (Acoustic) | E5 | Frequency-domain level (dB) versus frequency (Hz) at 50% and 80% throttle | Usable Smaart measurement received over the wireless link |
+| At least 18 minutes of flight time (Power and Propulsion) | Supporting | Flight time and remaining charge | Estimated endurance ≥ 18 min |
+| Safe landing or shutdown on communication failure (Conceptual Design) | Supporting | Flight controller response to loss of the telemetry link | Controller enters LAND and disarms without operator input |
 
 **Instructor/advisor approval:** [Team to document approval, date, and revised acceptance criteria.]
+
+### Statistical Methods
+
+All results are reported as the mean ± sample standard deviation, with 95% confidence intervals (α = 0.05) unless otherwise stated. The following methods are used:
+
+- **Confidence intervals for means:** Student's t-distribution, which is appropriate for the small sample sizes used here (n = 3 to 13 per group).
+- **Before/after comparison (E1):** Welch's two-sample t-test, which does not assume equal variances between the two calibration conditions.
+- **Scale error (E1):** Error grows with distance, so pooled means mix several commanded distances. Along-track error is therefore also modeled as proportional to commanded distance, $\Delta_{along} = k \cdot d$. The slope $k$ is fitted by least squares, and its 95% confidence interval gives the scale error of the navigation system for each calibration condition.
+- **Variance comparison (E2):** An F-test on the ratio of the position variances measured under each navigation source.
+- **Proportions (E1, E3):** Wilson score 95% intervals for success fractions, such as the fraction of landings within tolerance or the fraction of time a LiDAR sector detected a target. Wilson intervals remain valid at small n and at proportions near 0 or 1.
+
+Trials were excluded only for a documented cause unrelated to the quantity being measured. Every exclusion is reported with its reason. Sample sizes are small, particularly the single 150 ft trial per condition and the two endurance flights. These limitations are stated with each result rather than hidden by pooling.
 
 ## Conducting Experiments, Analyzing Results and Drawing Conclusions
 
@@ -23,43 +50,60 @@ The two experiments were selected to address the revised customer objective. The
 
 #### Purpose and Justification
 
-The purpose of this experiment was to determine the ability of the drone to travel a specified horizontal distance without manual flight input. Accurate positioning is particularly important under the revised measurement strategy because acoustic measurements must be associated with known locations. GPS was not used as the primary positioning method because it did not provide the accuracy required by the application. Optical flow and LiDAR were used in the tested configuration.
+This experiment measured how accurately the drone lands at a commanded location after an autonomous point-to-point flight with no pilot input. Under the revised measurement strategy, the drone lands at each measurement point before recording. Its landing position is therefore the measurement position, and the acoustic data is only useful if that position is known. The experiment addresses two Internal Components requirements: navigate to each waypoint with ±0.5 m accuracy, and execute a predefined route without manual input.
+
+Horizontal navigation used the optical-flow velocity from the MTF-01P (I37), with the downward rangefinder as the height source. GPS (I49) was not used for steering, because its reported position wandered 2–6 m while the aircraft was stationary. GPS served only as an independent speed check: if GPS speed exceeded the commanded speed by more than 0.5 m/s, the script commanded a landing.
 
 #### Detailed Procedure
 
-The experiment was conducted on a football field using existing hashmarks and yard markers as reference points. The following procedure describes the reported method; unrecorded settings are identified for completion.
+The experiment was conducted on a grass football field, using the yard lines and hashmarks as reference markings.
 
-1. Establish a starting position and intended stopping position using field markings and a measuring tape (I35).
-2. Prepare the aircraft using the propulsion assembly (I10, I14, I15, I34), power electronics (I11, I13), Pixhawk flight controller (I36), optical flow sensor (I37), and LiDAR (I17).
-3. Enter the commanded horizontal distance through the computer-based flight software (I38). Record the initial calibration settings and test conditions.
-4. Command autonomous travel to the intended position. No manual travel input was used during the trials.
-5. Measure the final left/right and forward/backward displacement relative to the intended stopping position using I35. Record both measurements in feet.
-6. Repeat three independent trials at 15, 30, 45 and 60 ft and perform one independent 150 ft one-way trial.
-7. Recalibrate the positioning system and repeat the same series of distances and trial counts.
+1. Mark the start point and the target point on the field. Verify the separation with the measuring tape (I35).
+2. Charge the battery (I15) to 25.2 V. Place the assembled aircraft (I44) on the start point with its heading aligned to the field, so that the commanded direction runs parallel to the yard lines. The aircraft carries the flight controller (I36), MTF-01P (I37) and GPS (I49), and is powered through I11 and I13 to the propulsion system (I10, I14, I34).
+3. Connect the laptop (I38) to the flight controller through the SiK telemetry radio (I46). Run the flight script with the commanded distance, for example:
+   `python hover_test.py --port COM6 --gps --flow-takeoff --target 2.0 --hover 2 --left-ft 15 --path-speed 0.6 --path-wait 2 --one-way --ceiling 3.0`
+4. The script performs the following sequence without pilot input:
+   1. Pre-flight checks: flow quality, a ground rangefinder reading of 0.03–0.4 m, the motor output map, and a valid GPS speed reference.
+   2. Switch the EKF to the optical-flow source set, arm, and spin the propellers at ground idle for 3 s.
+   3. Climb to 2.0 m and hold for 2 s.
+   4. Translate left at constant heading at the commanded path speed.
+   5. Hold over the target for 2 s, then land in place and disarm.
+   
+   The operator's only inputs are abort keys: L (land) and K (motor kill). Neither was used in any recorded trial.
+5. After the drone disarms, measure the landing position relative to the target with I35. Record the along-track error x (positive to the right of the target) and the cross-track error y (positive forward), in feet. Measurements are taken to the center of the airframe.
+6. Repeat three times each at 15, 30, 45 and 60 ft (5, 10, 15 and 20 yd), and once at 150 ft (50 yd). Each run's telemetry is saved automatically to a time-stamped CSV, including the EKF position estimate, the rangefinder and the GPS.
+7. Recalibrate the optical-flow scale (see below), then repeat step 6 on a second day.
 
-**Recalibration procedure and settings:** [Team member to describe exactly what was changed.]
+**Recalibration.** Before recalibration, the EKF position estimate in every telemetry log showed the drone reaching the commanded distance: the mean estimated displacement was 1.017 × commanded. The tape, however, showed the drone landing consistently past the target. The controller was therefore doing its job, and the error came from the optical-flow measurement, which under-read the true ground speed. The flow scale factors `FLOW_FXSCALER` and `FLOW_FYSCALER` were changed from −100 to +80. This changed the scale applied to the flow readings from 0.90 to 1.08, a 20% increase sized to the mean overshoot. Both values were read back from the flight controller to confirm the change.
 
-**Flight altitude, speed, landing/hover endpoint definition, dates and weather:** [Team to complete.]
+**Test conditions.**
+
+| Condition | Before recalibration | After recalibration |
+|---|---|---|
+| Date | 2026-11-22 | 2026-11-23 |
+| Flight altitude | 2.0 m | 2.0 m |
+| Commanded path speed | 0.6 m/s | 0.8 m/s |
+| Flow scale (`FLOW_FXSCALER/FYSCALER`) | −100 (×0.90) | +80 (×1.08) |
+| Endpoint | Landing point (land in place) | Landing point (land in place) |
+| Wind | Not measured | Not measured |
 
 #### Expected Results
 
-Recalibration was expected to reduce systematic position error and improve repeatability. Longer travel distances were expected to provide additional information about accumulated positioning error.
+The error was expected to be mainly a scale error, with along-track error growing in proportion to the commanded distance, because a mis-scaled velocity sensor integrates to a proportional position error. Cross-track error was expected to be small and centered on zero, because the path holds a fixed heading. Recalibration was expected to remove most of the along-track scale error, with the residual random error remaining.
 
 #### Data Collection and Trials
 
-A total of 26 independent trials were recorded, 13 before and 13 after recalibration. Three repetitions at each shorter distance provide a preliminary assessment of repeatability. Only one trial per calibration condition was performed at 150 ft, so repeatability at that distance cannot be determined.
+Twenty-six trials were recorded, 13 under each calibration condition. Three trials per distance is the minimum that allows a sample standard deviation and a t-based confidence interval. Only one 150 ft trial per condition was tape-measured, so that distance has no repeatability estimate.
 
-Positive x represents rightward deviation and positive y represents forward deviation. Negative values represent leftward and backward deviation. All commands were to the left, so a negative x error indicates overshoot. The 150 ft trial was a one-way test, not a return-to-start test.
+One additional flight on 2026-11-23 is excluded: a 30 ft path flown backward (run 16:10:39). At arming, the compass heading was about 170° away from the heading of the three preceding runs from the same spot. During the climb, the flight controller re-aligned its yaw by about 170°. The flow-based navigation then steered in the wrong direction, and the aircraft tipped over during landing. The failure came from a compass calibration fault, not from the flow scale being measured, so the trial does not belong to either data set. It is reported under Interpretation as a reliability finding.
 
-The magnitude of endpoint error is calculated using:
-
-$$
-e = \sqrt{(\Delta x)^2+(\Delta y)^2}
-$$
+The along-track and radial errors are calculated as:
 
 $$
-\%\text{ Error}=\frac{e}{d_{commanded}}\times100
+\Delta_{along} = -x \qquad e = \sqrt{x^2+y^2} \qquad \%\,\text{error}=\frac{e}{d_{commanded}}\times100
 $$
+
+All paths were commanded to the left, so a negative x (positive $\Delta_{along}$) is an overshoot past the target.
 
 #### Actual Results
 
@@ -92,25 +136,155 @@ $$
 | After | 60 | 3 | 0.833 | 3.083 | 3.19 | 5.32 |
 | After | 150 | 1 | 12.000 | -2.833 | 12.33 | 8.22 |
 
-| Distance (ft) | Trials per condition | Before mean (ft) | After mean (ft) | Before SD (ft) | After SD (ft) | Reduction (%) |
-|---:|---:|---:|---:|---:|---:|---:|
-| 15 | 3 | 3.40 | 1.08 | 0.57 | 0.61 | 68.12 |
-| 30 | 3 | 6.19 | 3.57 | 0.91 | 1.35 | 42.27 |
-| 45 | 3 | 10.28 | 3.80 | 1.34 | 2.05 | 63.06 |
-| 60 | 3 | 12.11 | 3.97 | 2.08 | 2.03 | 67.26 |
-| 150 | 1 | 21.24 | 12.33 | N/A | N/A | 41.94 |
+*Table 1. Tape-measured landing errors for all 26 trials.*
 
-![Positional accuracy scatter plot](experimental_assets/position_accuracy.png)
+| Distance (ft) | Trials per condition | Before mean (ft) | After mean (ft) | Before SD (ft) | After SD (ft) | Reduction (%) | Welch t-test p |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 15 | 3 | 3.40 | 1.08 | 0.57 | 0.61 | 68.1 | 0.009 |
+| 30 | 3 | 6.19 | 3.57 | 0.91 | 1.35 | 42.3 | 0.058 |
+| 45 | 3 | 10.28 | 3.80 | 1.34 | 2.05 | 63.0 | 0.014 |
+| 60 | 3 | 12.11 | 3.97 | 2.08 | 2.03 | 67.2 | 0.008 |
+| 150 | 1 | 21.24 | 12.33 | N/A | N/A | 41.9 | N/A |
 
-*Figure 1. Recorded endpoint deviations relative to the respective intended stopping positions.*
+*Table 2. Radial landing error by commanded distance.*
+
+| Statistic (n = 13 per condition) | Before | After | Test |
+|---|---:|---:|---|
+| Mean radial error (ft), 95% CI | 9.01 (5.91 – 12.12) | 3.81 (1.93 – 5.69) | Welch t = 3.12, p = 0.005 |
+| Mean radial error as % of distance | 21.0% | 8.5% | Welch t = 8.40, p < 0.001 |
+| Mean along-track error as % of distance, 95% CI | +19.2% (+17.4 to +21.0) | −4.7% (−7.3 to −2.2) | Welch t = 16.7, p < 0.001 |
+| Along-track scatter after removing the scale error, SD (ft) | 2.34 | 1.92 | — |
+| Mean cross-track error (ft) | −0.41 (p = 0.70 vs 0) | −0.91 (p = 0.22 vs 0) | One-sample t-test |
+| Cross-track SD (ft) | 3.72 | 2.53 | F = 0.46, p = 0.19 |
+| Landings within 0.5 m (1.64 ft), Wilson 95% CI | 0 / 13 (0 – 23%) | 4 / 13 (13 – 58%) | — |
+| EKF-estimated displacement ÷ commanded | 1.017 ± 0.055 | 0.991 ± 0.039 | — |
+
+*Table 3. Summary statistics.*
+
+![Along-track error versus commanded distance](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E1_along_track_error.png)
+*Figure 1: Along-track landing error versus commanded distance. Each line is the mean percentage error of its condition applied across distance. Before recalibration, every trial overshot, and the error grew in proportion to distance. After recalibration, the error changed sign and fell to about 5%. The gray band is the ±0.5 m waypoint tolerance.*
+
+![Landing positions relative to target](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E1_landing_scatter.png)
+*Figure 2: Landing positions relative to the target, with the target at the origin. Before recalibration, the landings form a line along the direction of travel (scale error). After recalibration, they cluster near the target, with most landing slightly short.*
 
 #### Interpretation and Conclusions
 
-When all individual trials are weighted equally, mean error decreased from 9.01 ft to 3.81 ft, a reduction of 57.68%. The sample standard deviation across all errors decreased from 5.13 ft to 3.11 ft; these pooled values include multiple commanded distances and therefore do not isolate repeatability at any single distance. Before recalibration, every trial overshot in the commanded direction. Following recalibration, most trials undershot, indicating that systematic error remains. The 150 ft endpoint error decreased from 21.24 ft to 12.33 ft. Four of the 13 post-recalibration trials were within the original 0.5 m waypoint reference when interpreted as a radial error limit. The revised landing accuracy requirement has not yet been quantified.
+**The dominant error was a sensor scale error, and recalibration significantly reduced it.** Before recalibration, all 13 trials overshot. The overshoot was nearly the same fraction of distance at every length: a mean of 19.2%, with a 95% CI of 17.4–21.0%. A constant percentage is the signature of a mis-scaled velocity sensor. The flight logs confirm the diagnosis: the EKF estimated a displacement within 2% of the commanded distance, so the controller tracked its estimate correctly while the estimate itself was about 16% short. After the flow scale was increased, mean radial error fell from 9.01 ft to 3.81 ft (−58%, Welch p = 0.005). The reduction was significant at the 0.05 level at 15, 45 and 60 ft. At 30 ft it was marginal (p = 0.058), which is expected with n = 3 per group.
 
-Wind, optical flow sensitivity to surface texture and lighting, calibration changes, tape alignment and inconsistent endpoint definition can influence the results. Future testing should document wind speed, maintain consistent altitude and heading, repeat the longer-distance trials, test additional directions, and evaluate final landing position independently of in-flight position estimates. The experiment demonstrates improvement but does not establish complete positional accuracy or a validated landing workflow.
+**The correction overshot slightly.** After recalibration, the drone landed short by a mean of 4.7% (95% CI 2.2–7.3%, which excludes zero). The two days imply true flow-scale factors of about 1.07 (0.90 × 1.192) and 1.03 (1.08 × 0.953). A value near 1.05 (`FLOW_FXSCALER/FYSCALER` ≈ +50) is the recommended next setting. The two estimates disagree because conditions changed between the days, which is a limitation of this experiment rather than a property of the sensor:
+- The path speed rose from 0.6 to 0.8 m/s.
+- The tests ran on different days, with different lighting and grass conditions.
+- Wind was not measured.
 
-### Experiment 2 – Acoustic Acquisition and Propeller Noise
+Optical-flow accuracy is known to depend on surface texture, lighting and height, so the scale should be verified on each venue's floor type.
+
+**Cross-track error showed no bias.** Mean cross-track error was not significantly different from zero under either condition (p = 0.70 and 0.22), which confirms that the fixed-heading path holds its line. Cross-track spread fell from SD 3.72 ft to 2.53 ft, but this change is not statistically significant (F-test p = 0.19).
+
+**The ±0.5 m requirement is not yet met.** After recalibration, 4 of 13 landings (31%, 95% CI 13–58%) fell within 0.5 m. Even with a perfect scale factor, the random along-track scatter was SD 1.92 ft (0.59 m) and the cross-track SD was 2.53 ft (0.77 m). These are the system's repeatability limits under these conditions, and both are larger than the tolerance itself. Scale calibration alone cannot reach ±0.5 m. Meeting the requirement will need at least one of the following:
+- a final correction step before landing, such as a re-measurement of position;
+- an external reference at the measurement points;
+- a looser landing tolerance agreed with the customer.
+
+An acoustic measurement position is likely to tolerate more than 0.5 m, and that tolerance should be confirmed with the advisor and customer.
+
+**Reliability.** All 26 recorded trials completed autonomously with no pilot input. One additional flight, the excluded backward run, failed because of a compass heading fault and ended in a tip-over on landing. The script has no check for the compass heading at arming, nor for a yaw re-alignment in flight. Both checks are recommended before further autonomous flights.
+
+**Biases and limitations.**
+- **Run order:** distances were flown in increasing order rather than randomized, so battery voltage and changing light are partially confounded with distance.
+- **Measurement:** a single team member measured each landing with a tape.
+- **Endpoint:** the endpoint is the landing point, so any drift during the final descent is included in the error. This is the correct definition for the land-then-measure workflow.
+- **Sample size:** the 150 ft results are single trials and are excluded from the per-distance statistics.
+
+Future testing should use the following:
+- randomized run order;
+- a recorded wind speed;
+- at least three trials at the longest distance;
+- an indoor test on a venue-like floor, which is where the system is intended to operate.
+
+### Experiment 2 – Position Hold: Optical Flow versus GPS
+
+#### Purpose and Justification
+
+The drone must hold a stable position at each measurement location, and the Internal Components design requires that it do so without relying on GPS. This experiment quantifies why GPS was removed from steering. It compares how far the GPS-reported position moves with how far the optical-flow position estimate moves while the aircraft holds still. The comparison is made both on the ground, where the true motion is known to be zero, and in flight, where both sources are recorded at the same moments. Its results justify the navigation architecture used in E1 and in the final system.
+
+#### Detailed Procedure
+
+All tests were flown on an open grass field with at least 15 m of clearance, on 2026-11-19 and 2026-11-21. The equipment was the assembled aircraft (I44): flight controller (I36), MTF-01P optical-flow sensor and rangefinder (I37), Holybro M8N GPS (I49), battery (I15) and propulsion system (I10, I14, I34), commanded from the laptop (I38) over the SiK telemetry radio (I46).
+
+1. **Stationary ground reference.** Place the aircraft on the ground with the motors disarmed. After the GPS reports a 3D fix (11–17 satellites, HDOP 0.7–1.3), log the GPS-reported position at 2 Hz until arming, which took 7–24 s. The aircraft is not moving, so every change in GPS position is measurement error. This was repeated before each of the nine flights.
+2. **In-flight comparison.** Fly a position hold with the EKF navigating on optical flow:
+   - **Holds A–C** (`hover_test.py --gps --flow-test`): take off on GPS, hold for 3 s, switch the EKF source set to optical flow, hold for 15–30 s, then land on flow. Hold heights were 0.5–0.7 m.
+   - **Hold D** (`hover_test.py --gps --flow-takeoff --target 2.0 --hover 35`): navigate on optical flow from the ground, climb to 2 m, and hold for 35 s.
+   
+   GPS keeps reporting throughout, but it does not steer the aircraft.
+3. Log at 2 Hz: the EKF local position (the flow-based estimate), the raw GPS latitude, longitude and ground speed, and the rangefinder height.
+4. The analysis window starts 3 s after the switch to flow, or after the climb in Hold D, and ends 1 s before the landing command. This excludes the transient at the moment the EKF source switches.
+
+#### Expected Results
+
+GPS position error on a standard receiver is typically 1–3 m, and it wanders slowly. The flow-based estimate was expected to drift by only centimeters over a 30 s hold, because it integrates a velocity measurement taken from the ground directly below the aircraft.
+
+#### Data Collection and Trials
+
+- **Ground reference:** 9 stationary segments, totaling 116 s and 237 samples.
+- **In flight:** 4 holds of 13–37 s, totaling 100 s and 196 samples.
+
+Consecutive samples at 2 Hz are correlated, especially for GPS, whose error changes slowly. Treating every sample as independent would overstate significance. The variance F-tests therefore conservatively assume only one independent sample per 5 s of data. The four holds are also compared as four paired trials.
+
+Position deviation is reported as the RMS horizontal distance from the window's mean position:
+
+$$
+\text{RMS} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left[(x_i-\bar{x})^2+(y_i-\bar{y})^2\right]}
+$$
+
+#### Actual Results
+
+| Stationary segment (run) | Duration (s) | Satellites | GPS RMS (m) | GPS max excursion (m) |
+|---|---:|---:|---:|---:|
+| 2026-11-19 16:04:11 | 18 | 11 | 5.69 | 13.08 |
+| 2026-11-19 16:07:06 | 17 | 17 | 0.22 | 0.45 |
+| 2026-11-21 17:33:09 | 8 | 14 | 0.40 | 0.64 |
+| 2026-11-21 17:42:46 | 12 | 15 | 1.00 | 1.71 |
+| 2026-11-21 17:54:13 | 10 | 16 | 0.31 | 0.54 |
+| 2026-11-21 17:58:53 | 7 | 17 | 0.06 | 0.10 |
+| 2026-11-21 18:04:50 | 9 | 17 | 0.26 | 0.52 |
+| 2026-11-21 18:12:10 | 11 | 16 | 1.39 | 2.57 |
+| 2026-11-21 18:21:05 | 24 | 15 | 2.01 | 3.47 |
+
+*Table 4. GPS-reported position change with the aircraft stationary on the ground (true motion = 0).*
+
+| Hold (run) | Height (m) | Duration (s) | Flow RMS (m) | Flow max (m) | GPS RMS (m) | GPS max (m) | GPS drift, start to end (m) | Variance ratio F | p (conservative) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A (11-21 17:54:13) | 0.5 | 13 | 0.05 | 0.09 | 0.44 | 1.39 | 1.83 | 92 | 0.011 |
+| B (11-21 17:58:53) | 0.7 | 22 | 0.08 | 0.32 | 1.77 | 3.29 | 5.82 | 493 | < 0.001 |
+| C (11-21 18:04:50) | 0.7 | 28 | 0.04 | 0.16 | 0.80 | 1.33 | 2.20 | 462 | < 0.001 |
+| D (11-21 18:12:10) | 1.9 | 37 | 0.06 | 0.24 | 1.25 | 3.22 | 4.23 | 405 | < 0.001 |
+
+*Table 5. Simultaneous optical-flow and GPS position deviation during in-flight holds.*
+
+![Optical flow versus GPS during a 37 s hold](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E2_flow_vs_gps_hold.png)
+*Figure 3: Horizontal distance from the start of the hold during Hold D (2 m altitude, 37 s). The GPS-reported position moved 4.4 m. The optical-flow estimate that was steering the aircraft stayed within 0.3 m.*
+
+| Statistic | Result |
+|---|---|
+| Stationary GPS segments with excursion > 0.5 m | 7 / 9 (78%, Wilson 95% CI 45–94%) |
+| Median stationary GPS RMS | 0.40 m (range 0.06–5.69 m) |
+| Holds with flow max deviation ≤ 0.5 m | 4 / 4 (Wilson 95% CI 51–100%) |
+| GPS RMS ÷ flow RMS, geometric mean over 4 holds | 17.4× (95% CI 9.2–32.9×); paired t on log ratio t = 14.3, df = 3, p < 0.001 |
+
+*Table 6. Summary statistics.*
+
+#### Interpretation and Conclusions
+
+**GPS cannot meet the ±0.5 m requirement, and optical flow can.** With the aircraft sitting still, the GPS-reported position moved more than 0.5 m in 7 of 9 segments. In the worst case, shortly after the first fix, it moved 13 m. In flight, the GPS-reported position spread 17 times as much as the optical-flow estimate (95% CI 9–33×). In every hold the difference in variance was significant at the 0.05 level, even under the conservative independence assumption. A GPS-steered hold would have chased this wander, and that matches the 2–3 m drift seen during the earlier GPS-only hover flights. The optical-flow estimate stayed within 0.32 m in all four holds and within 0.1 m RMS. Its accuracy over distance was independently checked with a tape in E1 (about 5% scale error after calibration).
+
+**Limitations.**
+- **No external position reference in flight.** The flow figure is the EKF's own estimate, so it is not independent ground truth. Three things support it: the operator saw no drift beyond about 0.5 m during these holds, the stationary ground segments show GPS wander of the same size with zero true motion, and E1 measured flow accuracy with a tape. A camera on a surveyed grid would provide independent truth in future testing.
+- **Transients at the source switch** were excluded from the analysis window. Switching from GPS to flow in the air caused a velocity transient of about 0.5 m. Switching back caused the EKF position to jump to the wandered GPS fix, by up to 6.5 m, after which the aircraft flew toward it. For this reason the final system navigates on flow from the ground and never switches back to GPS in flight.
+- **Conditions differed from a venue.** Testing was done outdoors over grass. Flow quality, on a 0–255 scale, fell from about 100 at 0.7 m to about 45 at 2 m. A smooth, low-texture or poorly lit venue floor could degrade it further, so indoor testing on a representative floor is required.
+- **Assumes a flat floor.** The rangefinder height source assumes the ground under the aircraft is flat. Steps, risers or seating would appear as sudden height changes.
+
+### Experiment 5 – Acoustic Acquisition and Propeller Noise
 
 #### Purpose and Justification
 
@@ -244,7 +418,7 @@ The following register is populated from the current purchasing BOM. Additional 
 | Experiment | Inventory items | Condition changes / damage | Return or storage status |
 |---|---|---|---|
 | E1 | I10, I11, I13–I15, I17, I34–I38 | | |
-| E2 | I10, I14, I15, I34, I38–I43 | | |
+| E5 | I10, I14, I15, I34, I38–I43 | | |
 | Supporting endurance flights | I10, I11, I13–I15, I34, I44 | No propulsion failures reported; physical condition to confirm | |
 
 ### Final Inventory Check
