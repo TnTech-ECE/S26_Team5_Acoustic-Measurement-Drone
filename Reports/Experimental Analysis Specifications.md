@@ -284,6 +284,117 @@ $$
 - **Conditions differed from a venue.** Testing was done outdoors over grass. Flow quality, on a 0–255 scale, fell from about 100 at 0.7 m to about 45 at 2 m. A smooth, low-texture or poorly lit venue floor could degrade it further, so indoor testing on a representative floor is required.
 - **Assumes a flat floor.** The rangefinder height source assumes the ground under the aircraft is flat. Steps, risers or seating would appear as sudden height changes.
 
+### Experiment 3 – LiDAR Obstacle Detection
+
+#### Purpose and Justification
+
+The Internal Components design calls for the RPLIDAR C1 to:
+- scan 360° in the horizontal plane;
+- report obstacles in the correct direction relative to the drone's heading;
+- detect obstacles within at least 6 m;
+- support a 3 m horizontal standoff from any detected obstacle.
+
+In a venue, the obstacles are mainly people, equipment and structures at flight height. Before any automatic avoidance can be trusted, the system must show three things: the sensor reports the right direction, it sees far enough, and its data arrives reliably. This experiment tests those three properties and reports the current state of avoidance.
+
+#### Detailed Procedure
+
+The RPLIDAR C1 (I17) is mounted at the rear of the lower deck and connected to the TELEM2 port of the flight controller (I36), at 460800 baud. ArduPilot reports the closest return in each of eight 45° sectors (0 = front/microphone side, numbered clockwise) as DISTANCE_SENSOR messages, which reach the laptop (I38) over the SiK telemetry radio (I46).
+
+1. **Bench check.** Connect the C1 to a PC through its USB adapter. Confirm healthy status and a stable point cloud before installing it on the aircraft.
+2. **Port qualification.** On the flight controller, log the proximity stream with the aircraft stationary, first on the SERIAL4/5 port and then on TELEM2. Record any re-detections, "no data" events and the longest gap in the data.
+3. **Direction verification (ground walk test).**
+   1. Place the aircraft in open space with the motors disarmed.
+   2. Run `setup_lidar.py check` to display the live sector readings.
+   3. A team member walks slowly around the aircraft at about 0.5–2.5 m: front, then right, then back, then left.
+   4. Record which sector reports the walker at each position.
+   
+   Repeat after every orientation-parameter change until every position appears in the correct sector.
+4. **Airborne logging.** During every flight, `hover_test.py` logs every sector message at up to 4 Hz, along with the rangefinder height. Two kinds of flights were logged:
+   - **2026-11-22 evening:** four 1 m hovers (50–84 s each) while a team member walked around the aircraft. One was log-only; three used the avoidance mode.
+   - **2026-11-23 afternoon:** fourteen 2 m point-to-point path flights, with the LiDAR logging but not commanding.
+5. **Analysis.** For each flight, compute the following over the airborne period (rangefinder height > 0.5 m):
+   - the maximum valid distance reported;
+   - which sectors ever reported;
+   - **data availability**, defined as the fraction of airborne time during which the newest LiDAR message was less than 1.5 s old. This is the threshold at which the flight script treats the LiDAR as blind and lands.
+
+#### Expected Results
+
+- The C1's rated range is 12 m, so returns from large objects were expected out to nearly 12 m, and person-sized targets well beyond 6 m.
+- One sector was expected to be blocked by the battery.
+- Direction errors were possible, because the mounting orientation of the C1 relative to the flight controller had not been verified.
+- Data availability was expected to be near 100%, as it was during the stationary checks on TELEM2.
+
+#### Data Collection and Trials
+
+- 18 airborne flights, totaling 12.3 min of logged flight.
+- One port-qualification log per port: 70 s on TELEM2.
+- One direction walk test after each orientation change; the final configuration was verified once.
+
+The direction test is a single trial per configuration, so it gives a pass/fail check rather than a statistical estimate. The availability comparison uses each flight as one sample.
+
+#### Actual Results
+
+**Port qualification.** On SERIAL4/5, the C1 stream reset about every 17 s: roughly 3–4 s of steady readings, about 7 s of erratic values (0.2–11 m), about 5 s frozen, then a re-detection. Supply voltage stayed at 4.85–4.89 V throughout, which ruled out power as the cause. On TELEM2, a 70 s log of 4,164 messages had no re-detections and no "no data" events, and the longest gap was 0.8 s. TELEM2 was adopted.
+
+**Direction verification.** The first in-flight avoidance test showed that the sector directions were wrong: the aircraft moved toward the person instead of away. Ground checks found two causes. The C1's 0° reference faced the rear of the aircraft, and because the C1 is mounted upside down, its scan direction is mirrored. Setting `PRX1_ORIENT = 1` (upside down) and `PRX1_YAW_CORR = 180` corrected both. The verification walk then gave the following result:
+
+| Walker position | Expected sector | Sector that responded | Reading (m) | Result |
+|---|---|---|---|---|
+| Front (nose) | 0 – front | None (sector 0 held at 0.31 m, battery) | — | Blind sector |
+| Right | 2 – right | 2 – right | 2.6 → 0.53 | Correct |
+| Back | 4 – back | 3 → 4 → 5 (back-right, back, back-left) | 2.0 → 0.89 | Correct |
+| Left | 6 – left | 6 – left | 1.97 → 0.49 | Correct |
+
+*Table 7. Direction verification after the orientation correction (2026-11-23).*
+
+**Detection range and coverage.**
+
+| Measure | Result |
+|---|---|
+| Sectors that ever reported in flight | 7 of 8 in all 18 flights. The front sector is blocked by the battery: 315° of 360° coverage. |
+| Maximum valid distance per flight | 8.4–12.0 m (median 11.6 m). 16 of 18 flights saw returns beyond 10 m. |
+| Person (walking team member) detected at | 1.1–4.8 m in the log-only hover. The walker stayed within about 5 m, so 4.8 m is the farthest position tested, not the sensor's limit. |
+| Frame parts visible in flight | None. Legs and battery are closer than the C1's minimum range of about 0.2 m. |
+
+*Table 8. Detection coverage and range.*
+
+**Data availability.**
+
+![LiDAR data availability by flight](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E3_lidar_availability.png)
+*Figure 4: Fraction of airborne time with fresh LiDAR data (newest message less than 1.5 s old), for each flight. Data was complete during the 11-22 evening hovers and the early 11-23 flights. It fell to about half after the 16:10 tip-over, which also coincided with sunset.*
+
+| Group | Flights | Mean availability | 95% CI | Longest gap |
+|---|---:|---:|---:|---:|
+| 11-22 evening hovers | 4 | 100.0% | — | 0.9 s |
+| 11-23 before tip-over (15:53–16:06) | 6 | 97.8% (SD 3.2) | 94.4–100% | 3.5 s |
+| 11-23 after tip-over (16:17–16:32) | 8 | 48.8% (SD 9.8) | 40.6–56.9% | 19.4 s |
+
+*Table 9. LiDAR data availability. Before vs. after tip-over: Welch t = 13.3, df ≈ 8.9, p < 0.001. On 11-23, availability decreased steadily with time of day: Spearman ρ = −0.77, p = 0.001.*
+
+Over the same flights, the attitude, optical-flow and rangefinder messages arrived without interruption, with no gap longer than 1.0 s. The rangefinder uses the same DISTANCE_SENSOR message type as the LiDAR. The dropouts are therefore not a radio-link problem: the flight controller stopped receiving valid LiDAR data.
+
+**Avoidance.**
+- **Version 1** (moved the hover target away from the obstacle) was flown twice, with 3 m and 5 m radii. It moved in the wrong directions. Replaying the logged LiDAR data through the code showed the commanded motion was a median of 79–100° away from "directly away from the person". In 35–53% of the samples, it moved partly toward the person.
+- **Version 2** (pushes the aircraft directly away from each detected obstacle, with limits on speed and acceleration) reduced the replayed error to a median of 0–1° and moved toward the person in 0–5% of samples. Its one flight test took place before the orientation correction, so it moved toward the person, exactly as the incorrect sector data told it to. That flight ended when the motor-kill key was pressed by accident at 0.8 m.
+- Version 2 has not been re-flown with the corrected orientation.
+
+#### Interpretation and Conclusions
+
+**Direction: met after correction.** All three visible test directions reported in the correct sector after `PRX1_ORIENT 1` and `PRX1_YAW_CORR 180` were set. Finding this error was itself an important result. Before the correction, a working avoidance algorithm moved toward people, which shows why direction must be verified on the ground before any avoidance flight.
+
+**360° coverage: partially met.** Coverage is 315° of 360°. The battery blocks the front sector, which is the microphone side and the drone's direction of travel. Until the LiDAR is raised above the battery or the battery is relocated, paths should be flown with the rear leading. The 8 × 45° sector output also limits direction to about ±22°.
+
+**6 m detection: met by the sensor.** Valid returns reached 11.6 m in a typical flight, and people were detected at every position tested (1.1–4.8 m). A dedicated test with a person standing at 6, 8 and 10 m is still needed to confirm person detection beyond 6 m. The scan plane is at flight height, so at a 2 m hover a standing person's head may pass beneath it.
+
+**Reliability: not met.** Data availability fell from 97.8% to 48.8% (p < 0.001), with gaps of up to 19 s, which would trigger the stale-data landing on every flight. Three possible causes overlap in time and cannot be separated with this data:
+1. damage or a loosened connector from the 16:10 tip-over;
+2. low sun shining directly into the horizontal scan plane near sunset;
+3. a change of about 170° in takeoff heading after the tip-over.
+
+The recommended next test isolates these causes. Check the connector and mount, then fly identical hovers at midday, at sunset and at night, at two headings, with at least three flights per condition.
+
+**3 m standoff: not met.** Avoidance version 2 is correct in replay of real data but has not been demonstrated in flight with the corrected sector directions. In its final form, the EAGLENest controller software shows obstacle warnings to the operator (warning under 3 m, critical under 1.5 m, and an alert when the LiDAR stops reporting), but it does not move the aircraft automatically. That warning display has not yet been tested on the aircraft. Automatic avoidance is future work. It depends on resolving the data-availability problem first.
+
 ### Experiment 5 – Acoustic Acquisition and Propeller Noise
 
 #### Purpose and Justification
