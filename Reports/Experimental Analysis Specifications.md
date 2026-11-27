@@ -25,7 +25,7 @@
 | Execute a predefined route without manual input during flight (Internal Components) | E1 | Completion of commanded route with no pilot input | All non-excluded trials complete autonomously |
 | Maintain stable hover at each measurement location; support position hold without reliance on GPS (Internal Components) | E2 | Horizontal position deviation during hold (m): SD and RMS | Optical-flow hold within ±0.5 m; optical-flow position variance significantly lower than GPS (F-test, α = 0.05) |
 | Continuous 360° scanning; directional obstacle response; detect obstacles within 6 m; maintain 3 m horizontal standoff (Internal Components) | E3 | Reported sector versus true direction; detection range (m); per-sector detection rate | Each sector reports obstacles in the correct direction; detection rate and range reported with confidence intervals; standoff assessed separately |
-| Minimize vibration transmission; maintain stiffness for stable flight; demonstrate durability under repeated operation (Frame) | E4 | Vibration level (m/s²) on x, y, z; accelerometer clipping count; structural damage after tip-overs | Vibration below 30 m/s² (ArduPilot guidance) on every flight; zero clipping; no structural failure |
+| Minimize vibration transmission; maintain stiffness for stable flight; support a minimum load of 2.3 kg; frame mass 400–500 g; demonstrate durability under repeated operation (Frame) | E4 | Vibration level (m/s²) on x, y, z; accelerometer clipping count; FEA stress, factor of safety and deflection; frame mass; structural damage after tip-overs | Vibration below 30 m/s² (ArduPilot guidance) on every flight; zero clipping; factor of safety ≥ 2 at the design load; frame mass 400–500 g; no structural failure |
 | Capture and transmit a continuous audio signal for analysis in Smaart (Acoustic) | E5 | Frequency-domain level (dB) versus frequency (Hz) at 50% and 80% throttle | Usable Smaart measurement received over the wireless link |
 | At least 18 minutes of flight time (Power and Propulsion) | Supporting | Flight time and remaining charge | Estimated endurance ≥ 18 min |
 | Safe landing or shutdown on communication failure (Conceptual Design) | Supporting | Flight controller response to loss of the telemetry link | Controller enters LAND and disarms without operator input |
@@ -310,7 +310,7 @@ The RPLIDAR C1 (I17) is mounted at the rear of the lower deck and connected to t
    
    Repeat after every orientation-parameter change until every position appears in the correct sector.
 4. **Airborne logging.** During every flight, `hover_test.py` logs every sector message at up to 4 Hz, along with the rangefinder height. Two kinds of flights were logged:
-   - **2026-11-22 evening:** four 1 m hovers (50–84 s each) while a team member walked around the aircraft. One was log-only; three used the avoidance mode.
+   - **2026-11-22, after dark (8:37–8:51 PM):** four 1 m hovers (50–84 s each) while a team member walked around the aircraft. One was log-only; three used the avoidance mode.
    - **2026-11-23 afternoon:** fourteen 2 m point-to-point path flights, with the LiDAR logging but not commanding.
 5. **Analysis.** For each flight, compute the following over the airborne period (rangefinder height > 0.5 m):
    - the maximum valid distance reported;
@@ -361,11 +361,11 @@ The direction test is a single trial per configuration, so it gives a pass/fail 
 **Data availability.**
 
 ![LiDAR data availability by flight](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E3_lidar_availability.png)
-*Figure 4: Fraction of airborne time with fresh LiDAR data (newest message less than 1.5 s old), for each flight. Data was complete during the 11-22 evening hovers and the early 11-23 flights. It fell to about half after the 16:10 tip-over, which also coincided with sunset.*
+*Figure 4: Fraction of airborne time with fresh LiDAR data (newest message less than 1.5 s old), for each flight. Data was complete during the 11-22 hovers after dark and the early 11-23 flights. It fell to about half after the 16:10 tip-over, which also coincided with sunset.*
 
 | Group | Flights | Mean availability | 95% CI | Longest gap |
 |---|---:|---:|---:|---:|
-| 11-22 evening hovers | 4 | 100.0% | — | 0.9 s |
+| 11-22 hovers after dark | 4 | 100.0% | — | 0.9 s |
 | 11-23 before tip-over (15:53–16:06) | 6 | 97.8% (SD 3.2) | 94.4–100% | 3.5 s |
 | 11-23 after tip-over (16:17–16:32) | 8 | 48.8% (SD 9.8) | 40.6–56.9% | 19.4 s |
 
@@ -391,9 +391,138 @@ Over the same flights, the attitude, optical-flow and rangefinder messages arriv
 2. low sun shining directly into the horizontal scan plane near sunset;
 3. a change of about 170° in takeoff heading after the tip-over.
 
-The recommended next test isolates these causes. Check the connector and mount, then fly identical hovers at midday, at sunset and at night, at two headings, with at least three flights per condition.
+The team saw no sign that the LiDAR connector was disturbed. The 11-22 flights with 100% availability were flown after dark, which is consistent with the sunlight explanation. The recommended next test isolates these causes. Check the connector and mount, then fly identical hovers at midday, at sunset and at night, at two headings, with at least three flights per condition.
 
 **3 m standoff: not met.** Avoidance version 2 is correct in replay of real data but has not been demonstrated in flight with the corrected sector directions. In its final form, the EAGLENest controller software shows obstacle warnings to the operator (warning under 3 m, critical under 1.5 m, and an alert when the LiDAR stops reporting), but it does not move the aircraft automatically. That warning display has not yet been tested on the aircraft. Automatic avoidance is future work. It depends on resolving the data-availability problem first.
+
+### Experiment 4 – Frame Vibration and Durability
+
+#### Purpose and Justification
+
+The Frame subsystem must minimize vibration transmitted to sensitive components, stay stiff enough for stable flight, and survive repeated operation. Vibration matters for two reasons:
+- The flight controller's accelerometers feed the EKF. Excessive vibration corrupts the attitude and position estimates that E1 and E2 depend on.
+- The microphone mounts to the same structure.
+
+Durability matters because an autonomous drone operating in venues will eventually tip over or land hard. The frame specification also sets a minimum load of 2.3 kg and a frame mass of 400–500 g. This experiment evaluates the frame using four kinds of evidence: the vibration the flight controller measured on every logged flight, the record of every hard impact during testing, a finite-element stress analysis, and the frame mass from the CAD model.
+
+#### Detailed Procedure
+
+1. **Vibration logging.**
+   1. On every flight, `hover_test.py` records the flight controller's VIBRATION message (I36) at 2 Hz. The message reports the vibration level on the X, Y and Z axes in m/s², plus cumulative accelerometer clipping counts for each IMU.
+   2. For each flight, keep only samples where the aircraft was armed and the mean motor output was above 1350 µs. This keeps hover and flight and excludes ground idle.
+   3. Compute the mean and peak level per axis, and the number of new clipping events.
+2. **Comparison to criteria.** Compare all flights against ArduPilot's vibration guidance: below 30 m/s² is acceptable, and above 60 m/s² position and altitude hold problems are likely. Clipping should be zero.
+3. **Impact log.** After every tip-over, flip or drop, inspect the frame (I44) for cracks, deformation, loose fasteners or arm misalignment. Record the event and any damage in the flight log.
+4. **Structural simulation.** In Fusion 360, run a static stress study on the full frame assembly at twice the hover thrust, with the feet fixed. Record the maximum stress, minimum factor of safety and maximum displacement. An earlier run that fixed only the battery-holder bottom gave a minimum factor of safety of 0.544. That result was an artifact: it forced all 86 N through one part at the constraint edge, so it was discarded. The study was re-run with the realistic constraint at the feet.
+5. **Mass.** Sum the component masses from the CAD model with physical materials assigned.
+
+#### Expected Results
+
+- Vibration was expected to fall well below 30 m/s² on all axes, with Z highest, as is typical for multirotors.
+- Clipping was expected only at hard impacts.
+- The frame was expected to survive low-height (≤ 2 m) tip-overs without structural damage, with propellers as the most likely part to break.
+- At twice the hover thrust, the frame was expected to have a factor of safety above 2, because the plates and arms were sized for stiffness rather than strength.
+
+#### Data Collection and Trials
+
+Every logged flight from 2026-11-19 to 2026-11-23 that reached flight power was included: 54 flights, 35.4 min of flight. Three early flights on 2026-11-19 that flipped within about 1 s of lift-off did not log enough samples and are excluded from the vibration statistics. They are included in the impact log. The 2 Hz sampling records the flight controller's filtered vibration level, so short spikes between samples are not captured.
+
+#### Actual Results
+
+![Vibration levels across 54 flights](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E4_vibration.png)
+*Figure 5: Peak vibration per flight (large marks) and mean vibration per flight (small marks) on each axis, for 54 flights. Every flight stayed below the 30 m/s² acceptable limit. The highest single reading was 21.1 m/s² on Z.*
+
+| Axis | Mean of flight means (m/s²) | SD | 95% CI | Highest peak in any flight (m/s²) |
+|---|---:|---:|---:|---:|
+| X | 5.64 | 1.17 | 5.32 – 5.96 | 15.9 |
+| Y | 7.10 | 0.65 | 6.93 – 7.28 | 13.4 |
+| Z | 9.20 | 1.72 | 8.73 – 9.67 | 21.1 |
+
+*Table 10. Vibration statistics, 54 flights.*
+
+| Measure | Result |
+|---|---|
+| Flights with every reading below 30 m/s² | 54 / 54 (Wilson 95% CI 93–100%) |
+| Flights with zero clipping | 51 / 54 (Wilson 95% CI 85–98%). The 3 flights with clipping include the landing tip-over of 2026-11-19 (37 counts, all at touchdown impact). The other two had 1 count each. |
+| Per-flight Z peak, 99% upper prediction bound for a future flight | 21.4 m/s² (still below 30) |
+
+*Table 11. Vibration acceptance.*
+
+Vibration differed significantly between test days (one-way ANOVA on Z: F = 21.6, p < 0.001; the result agrees on X and Y, and under a Kruskal–Wallis test). The 2026-11-22 afternoon path flights at the football field averaged 11.3 m/s² on Z, compared with 8.2 m/s² on all other flights (Welch p < 0.001). That evening, with the same aircraft, the level returned to 8.5 m/s². The cause was not identified. Candidates are propeller wear or balance, or the path maneuvers flown that afternoon. The highest of these flights still peaked at 19.5 m/s².
+
+| # | Date | Event | Height / speed | Frame damage |
+|---:|---|---|---|---|
+| 1 | 11-09 | Barrel roll at lift-off (motor-map error) | Lift-off | None; propellers broken |
+| 2 | 11-19 | Tipped over at lift-off | Lift-off | None |
+| 3 | 11-19 | Tipped over at lift-off | Lift-off | None |
+| 4 | 11-19 | Flipped onto its back at lift-off | Lift-off | None |
+| 5 | 11-19 | Tipped onto its side at touchdown | Landing | None; left propellers replaced |
+| 6 | 11-22 | Motors killed in flight, free fall | ~0.8 m drop | None |
+| 7 | 11-23 | Tip-over during landing after heading fault | ~0.85 m, up to 3.6 m/s horizontal | None |
+
+*Table 12. Impact log.*
+
+| Measure | Result |
+|---|---|
+| Frame failures in 7 impact events | 0 / 7. Wilson 95% upper bound on failure probability per event: 35%. |
+
+**Structural simulation.** A Fusion 360 static stress study was run on the frame CAD model.
+
+| Setup item | Value |
+|---|---|
+| Materials | PETG-CF for the 8 printed frame parts (E = 3.0 GPa, yield 30 MPa, ν = 0.38, 1,300 kg/m³); TPU for the 4 landing legs; steel for the standoffs |
+| Load | 86.4 N total upward thrust (21.6 N per motor), applied on the motor-screw faces of the 4 motor mounts. This is twice the hover thrust of a 4.4 kg aircraft (4.4 kg × 9.81 m/s² × 2). |
+| Constraint | Bottoms of the 4 landing-gear feet fixed |
+| Simplifications | Screws and nuts removed; parts joined with bonded contacts; standoffs kept as the load path between the plates; solid (100% infill) material |
+
+*Table 13. FEA setup.*
+
+| Result | Value | Criterion / comparison |
+|---|---|---|
+| Maximum von Mises stress | 36.5 MPa, in the steel standoffs | Steel yield ≥ 200 MPa |
+| Maximum stress in printed PETG-CF parts | ≈ 5.3 MPa, in the arms ("wings") | PETG-CF yield 30 MPa |
+| Minimum factor of safety (yield) | 5.67 | Fusion 360 rates ≥ 4.0 as over-designed |
+| Maximum displacement | 1.8 mm (0.07 in) at the arm tips; about 0.9 mm of this is arm bending, the rest is leg flex | — |
+| Load applied vs. 2.3 kg minimum load requirement | 86.4 N ≈ 8.8 kgf, 3.8 × the requirement | ≥ 2.3 kg |
+
+*Table 14. FEA results.*
+
+![FEA safety factor](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E4_FEA_safety_factor.png)
+*Figure 6: Factor-of-safety plot under twice the hover thrust (86.4 N). The minimum factor of safety is 5.67, and the whole frame is above Fusion's upper limit of 4.0.*
+
+![FEA von Mises stress](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E4_FEA_von_mises.png)
+*Figure 7: Von Mises stress (MPa). The 36.5 MPa peak is in the steel standoffs. The printed parts stay below about 5.3 MPa, so they appear uniformly blue on this scale.*
+
+![FEA displacement](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E4_FEA_displacement.png)
+*Figure 8: Total displacement, with the legend in inches and the deformation exaggerated. The maximum of 0.07 in (1.8 mm) is at the arm tips. About half of it comes from the TPU legs flexing.*
+
+**Frame mass.** The CAD model gives a frame mass of 1,387 g:
+
+| Component group | Mass (g) |
+|---|---:|
+| Printed PETG-CF parts, modeled solid (top plate 267.8, front arm 244.3, back arm 243.3, bottom plate 196.6, battery holder 65.1, microphone band caps 16.0, wire management 6.9) | 1,040 |
+| TPU landing legs (4 × 45) | 180 |
+| Steel hardware (screws, nuts, standoffs) | ~167 |
+| **Total** | **~1,387** |
+
+*Table 15. Frame mass breakdown from CAD.*
+
+The printed parts were made with 3 walls and 15% gyroid infill, so their real mass is lower than the solid-model value. However, the legs and hardware alone weigh about 347 g. To stay within the 500 g limit, the printed parts would therefore have to weigh no more than about 153 g, which is 15% of their solid mass. Three perimeter walls on every part rule that out. The frame does not meet the 400–500 g specification, whatever the exact printed weight. [Team to weigh the frame to report the actual value.]
+
+#### Interpretation and Conclusions
+
+**Vibration isolation: met with margin.** Every one of the 54 flights stayed below ArduPilot's 30 m/s² acceptable limit. The highest reading on any axis was 21.1 m/s², and the mean levels of 6–9 m/s² are less than a third of the limit. The 99% prediction bound for a future flight's Z peak is 21.4 m/s², so the margin is expected to hold. Clipping occurred only at a landing impact and in two single-count events, never as a sustained problem. This supports the EKF performance in E1 and E2, because the accelerometer data feeding position and attitude estimation was not corrupted by vibration. The cause of the elevated vibration on 11-22 should be investigated by checking propeller balance, because rising vibration is an early sign of propeller or motor-mount wear.
+
+**Durability: met in testing.** The frame survived seven hard events with no structural damage, including flips onto its back, a free-fall drop of about 0.8 m, and a tip-over at about 3.6 m/s. Only propellers needed replacing. With seven trials, the 95% upper bound on the per-event failure probability is 35%. Zero failures is strong evidence of durability, but it does not prove the frame cannot fail. Continued logging of impacts over the remaining testing will tighten this bound.
+
+**Strength and load: met, with a caveat about infill.** At twice the hover thrust, which is 3.8 times the 2.3 kg load requirement, the minimum factor of safety was 5.67. The printed parts reached only about 5.3 MPa against a 30 MPa yield, and the arm tips deflected 1.8 mm. The simulation treats the PETG-CF as solid and uniform in all directions. The real parts are 3-wall, 15% gyroid prints, which are less stiff and weaker than solid material, especially across the layer lines. The true factor of safety of the printed parts is therefore lower than 5.67. The large margin, together with seven impacts without damage, gives reasonable confidence that it remains above 2. A physical test is recommended to confirm this: load each arm tip with a known weight and measure the deflection, which will also calibrate the simulation.
+
+**Frame mass: not met.** The frame weighs well over the 400–500 g specification: 1,387 g as modeled, and over 500 g in reality even after accounting for infill. The simulation shows the reason. The frame is overbuilt for its loads, with a factor of safety above 5 and a peak stress about one-sixth of yield in the printed parts. Thinner plates, pocketed arms and lighter fasteners could remove several hundred grams while keeping the factor of safety above 2. This would also help flight endurance, because the extra frame mass is a large part of why the aircraft is heavier than the 2.2 kg target.
+
+**Limitations.**
+- The simulation was run once with one mesh. No mesh-convergence study or reaction-force check (which should sum to 86.4 N) was done. The TPU leg properties were placeholder values tuned to the leg mass. Real TPU is stiffer, so the leg-related results are conservative.
+- The VIBRATION message is a filtered level sampled at 2 Hz. It does not resolve the frequency content, so it cannot separate propeller blade-pass vibration from frame resonance.
+- Vibration was measured at the flight controller, not at the microphone mount. Microphone-side vibration should be checked in the acoustic analysis (E5).
 
 ### Experiment 5 – Acoustic Acquisition and Propeller Noise
 
