@@ -724,4 +724,11 @@ The following register is populated from the current purchasing BOM. All items a
 
 ## Statement of Contributions
 
-Each team member must contribute meaningfully to the experimental analysis and document their contributions clearly in this section. Contributions should be recorded individually, and one team member may not document contributions on behalf of another. Each team member must clearly outline their involvement in experiment design, execution, data analysis, and reporting. By submitting this report, the team collectively certifies the accuracy and completeness of each member's stated contributions.
+**Elliot Lovins**
+
+- **Experiment design:** Contributed to identifying the critical requirements for the flight platform and to designing the position-accuracy, position-hold, LiDAR, frame, and link-loss experiments, including their procedures, acceptance criteria, and statistical methods.
+- **Drone build and integration:** Designed the frame in Fusion 360, 3D printed the frame parts, and assembled the aircraft. Wired and configured the flight controller, propulsion electronics, and telemetry radio. Handled placement, mounting, and wiring of the optical-flow/rangefinder, LiDAR, and GPS sensors, and their configuration in ArduPilot.
+- **Software:** Developed the Python flight-test scripts used to command the autonomous test flights and record their telemetry logs, along with the sensor setup and calibration tools. Contributed to the EAGLENest controller software.
+- **Experiment execution:** Operated the aircraft and flight software during flight testing. Recorded the onboard telemetry logs used alongside the team's manually measured results. Performed the optical-flow recalibration and the LiDAR configuration and direction checks.
+- **Data analysis:** Analyzed the flight telemetry logs, contributed statistical analysis of the experimental results, ran the Fusion 360 frame stress study, and generated figures.
+- **Reporting:** Contributed to writing and revising the experimental analysis report and updating the flight-hardware entries of the component inventory.
