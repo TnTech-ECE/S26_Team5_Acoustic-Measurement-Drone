@@ -773,60 +773,60 @@ These experiments do not yet show that the complete system is more efficient tha
 
 The following register is populated from the current purchasing BOM. All items are stored in the Capstone Lab, Brown Hall, except personal equipment as noted. Additional major equipment referenced by the experiments is listed separately with provisional IDs so that the team can account for borrowed, supplied and previously acquired equipment. Blank fields must be completed from actual purchase and inventory records. Costs are extended line costs, not unit costs. The LiDAR price is carried over from the BOM pending confirmation of the replacement purchase price.
 
-| Item # | Description | Quantity | Vendor/Source | Order # / ID | Storage Location (Lab Station / Box #) | Date Acquired | Condition (New/Used) | Notes (Experiment Used, Damaged, Returned) | Cost ($) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| I01 | USB-C to Micro-B cable | 1 | Adafruit | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 3.50 |
-| I02 | Zero4U 4-port USB hub | 1 | UUGear | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 9.95 |
-| I03 | PETG-CF filament | 2 | ELEGOO | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 37.98 |
-| I04 | TPU flexible filament | 1 | OVERTURE | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 22.99 |
-| I05 | 5-inch HDMI touchscreen | 1 | XYGStudy | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 49.99 |
-| I06 | Double-sided perfboard | 1 | PATIKIL | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 7.29 |
-| I07 | Tactile pushbutton assortment | 1 | TWTADE | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 8.99 |
-| I08 | Heat shrink kit | 1 | Ginsco | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 8.49 |
-| I09 | M2/M3 standoff kit | 1 | FOSA Store | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 12.99 |
-| I10 | SunnySky V4008 380KV brushless motor | 4 | Buddy RC | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 247.96 |
-| I11 | PM02 V3 power module | 1 | Holybro | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 24.99 |
-| I12 | 1.25 mm connector kit | 1 | YUYING | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 10.99 |
-| I13 | 5A BEC distribution board | 1 | TFBEJUMILT | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 45.89 |
-| I14 | DYS 40A 2–6S brushless ESC | 4 | DYSRC | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 85.60 |
-| I15 | 6S 8000mAh battery | 1 | Tattu G | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 161.99 |
-| I16 | 5000mAh USB-C power bank | 1 | Nitecore | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 39.95 |
-| I17 | SLAMTEC RPLIDAR C1 2D LiDAR (Amazon ASIN B0CMTXV5RC) | 1 | Amazon; seller to confirm | ASIN B0CMTXV5RC | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 74.99 |
-| I18 | SPDT toggle switch | 1 | E-Switch | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 2.93 |
-| I19 | 2-axis analog joystick | 2 | Adafruit | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 11.90 |
-| I20 | MCP3008 10-bit SPI ADC | 1 | Microchip Technology | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 3.12 |
-| I21 | Panel-mount USB-C cable | 1 | Adafruit | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 4.95 |
-| I22 | USB-A to Micro-B cable | 1 | CVILUX USA | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 1.18 |
-| I23 | M2.5 × 10 mm screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 6.13 |
-| I24 | M2.5 × 12 mm screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 6.13 |
-| I25 | M2.5 nylon locknuts | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 8.62 |
-| I26 | M4 × 20 mm screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 6.88 |
-| I27 | M4 nylon locknuts | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 4.92 |
-| I28 | Stainless hex standoff | 8 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 36.96 |
-| I29 | 8-32 × 9/16 in screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 3.55 |
-| I30 | 8-32 nylon locknuts | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 3.90 |
-| I31 | 8-32 × 11/16 in screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 12.53 |
-| I32 | Micro USB OTG cable | 1 | Tech Cabin | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 17.69 |
-| I33 | 8A UBEC 5V/6V | 1 | HENGE | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 15.46 |
-| I34 | 13×5 propellers, MR (CCW) / MRP (CW) | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | E1–E4. Broken in the 11-09 flip; chipped set replaced 11-17; left pair replaced after the 11-19 landing tip-over. Verify count on hand | |
-| I35 | Measuring tape | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
-| I36 | Pixhawk 2.4.8 flight controller (clone), ArduCopter 4.7.1. Replaces the Pixhawk 6C Mini in the design | 1 | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | Used | E1–E4, failsafe. Micro-USB port broken (11-21); use telemetry or SD card | |
-| I37 | MicoAir MTF-01P optical flow + rangefinder. Replaces the Holybro H-Flow in the design | 1 | MicoAir | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | E1, E2 | |
-| I38 | Laptop with pymavlink flight scripts (hover_test.py) and Mission Planner | 1 | Team member | [BERNIE ANSWER] | Personal equipment (team member) | [BERNIE ANSWER] | Used | E1–E4, failsafe. Personal equipment | |
-| I39 | beyerdynamic MM 1 microphone | 1 | Audio program | | | | | E5. Program-owned. | |
-| I40 | Xvive P1 phantom power supply |  | Acquisition to confirm | | | | | Planned in design. Unused in E5. | |
-| I41 | Shure SLXD3 transmitter | 1 | Audio program | | | | | E5. Supplied mic phantom power. Program-owned. | |
-| I42 | Shure SLXD4 receiver | 1 | Audio program | | | | | E5. Program-owned. | |
-| I43 | Smaart subscription and analysis station | 1 | Audio program (subscription) | | | | | E5. Program-owned subscription. Computer ownership to confirm. | |
-| I44 | Assembled custom frame/aircraft | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
-| I45 | Raspberry Pi Zero 2 WH | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
-| I46 | Holybro SiK telemetry radio kit | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
-| I47 | Teensy 4.1 and Audio Shield | 1 set | Bernie Friesel | | | | | DSP prototype damaged during setup after buck converter polarity reversal. Personally funded and retained by Bernie. Shield condition to confirm. | |
-| I48 | Onboard DSP analog circuitry and ICs | 1 assembly | Bernie Friesel | | | | | Built and personally funded by Bernie. Retained by Bernie. Output driver part and component condition to confirm. | |
-| I49 | Holybro M8N GPS module (u-blox NEO-M8N) | 1 | Holybro | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | E1, E2 (speed check and comparison only) | |
-| I50 | Yamaha QL1 console | 1 | Audio program | | | | | E5. Program-owned. | |
-| I51 | Focusrite Scarlett audio interface (4th Gen, two inputs) | 1 | Audio program | | | | | E5. Program-owned. | |
-| I52 | JBL PRX loudspeaker | 1 | | | | | | E5. Pink-noise playback. Exact model and ownership to confirm. | |
+| Item # | Description | Quantity | Vendor/Source | Storage Location (Lab Station / Box #) | Date Received | Condition (New/Used) | Notes (Experiment Used, Damaged, Returned) | Cost ($) |
+|---|---|---:|---|---|---|---|---|---:|
+| I01 | USB-C to Micro-B cable | 1 | Adafruit | Capstone Lab, Brown Hall | 10/23/2026 | | | 3.50 |
+| I02 | Zero4U 4-port USB hub | 1 | UUGear | Capstone Lab, Brown Hall | 10/23/2026 | | | 9.95 |
+| I03 | PETG-CF filament | 2 | ELEGOO | Capstone Lab, Brown Hall | 10/23/2026 | | | 37.98 |
+| I04 | TPU flexible filament | 1 | OVERTURE | Capstone Lab, Brown Hall | 10/23/2026 | | | 22.99 |
+| I05 | 5-inch HDMI touchscreen | 1 | XYGStudy | Capstone Lab, Brown Hall | 10/23/2026 | | | 49.99 |
+| I06 | Double-sided perfboard | 1 | PATIKIL | Capstone Lab, Brown Hall | | | | 7.29 |
+| I07 | Tactile pushbutton assortment | 1 | TWTADE | Capstone Lab, Brown Hall | 10/23/2026 | | | 8.99 |
+| I08 | Heat shrink kit | 1 | Ginsco | Capstone Lab, Brown Hall | 10/23/2026 | | | 8.49 |
+| I09 | M2/M3 standoff kit | 1 | FOSA Store | Capstone Lab, Brown Hall | 10/23/2026 | | | 12.99 |
+| I10 | SunnySky V4008 380KV brushless motor | 4 | Buddy RC | Capstone Lab, Brown Hall | 10/23/2026 | | | 247.96 |
+| I11 | PM02 V3 power module | 1 | Holybro | Capstone Lab, Brown Hall | 10/23/2026 | | | 24.99 |
+| I12 | 1.25 mm connector kit | 1 | YUYING | Capstone Lab, Brown Hall | 10/23/2026 | | | 10.99 |
+| I13 | 5A BEC distribution board | 1 | TFBEJUMILT | Capstone Lab, Brown Hall | 10/23/2026 | | | 45.89 |
+| I14 | DYS 40A 2–6S brushless ESC | 4 | DYSRC | Capstone Lab, Brown Hall | 10/23/2026 | | | 85.60 |
+| I15 | 6S 8000mAh battery | 1 | Tattu G | Capstone Lab, Brown Hall | 10/23/2026 | | | 161.99 |
+| I16 | 5000mAh USB-C power bank | 1 | Nitecore | Capstone Lab, Brown Hall | 10/23/2026 | | | 39.95 |
+| I17 | SLAMTEC RPLIDAR C1 2D LiDAR (Amazon ASIN B0CMTXV5RC) | 1 | Amazon; seller to confirm | Capstone Lab, Brown Hall | 10/23/2026 | | | 74.99 |
+| I18 | SPDT toggle switch | 1 | E-Switch | Capstone Lab, Brown Hall | 10/23/2026 | | | 2.93 |
+| I19 | 2-axis analog joystick | 2 | Adafruit | Capstone Lab, Brown Hall | 10/23/2026 | | | 11.90 |
+| I20 | MCP3008 10-bit SPI ADC | 1 | Microchip Technology | Capstone Lab, Brown Hall | 10/23/2026 | | | 3.12 |
+| I21 | Panel-mount USB-C cable | 1 | Adafruit | Capstone Lab, Brown Hall | 10/23/2026 | | | 4.95 |
+| I22 | USB-A to Micro-B cable | 1 | CVILUX USA | Capstone Lab, Brown Hall | 10/23/2026 | | | 1.18 |
+| I23 | M2.5 × 10 mm screws | 1 |  | Capstone Lab, Brown Hall | 10/23/2026 | | | 6.13 |
+| I24 | M2.5 × 12 mm screws | 1 |  | Capstone Lab, Brown Hall | 10/23/2026 | | | 6.13 |
+| I25 | M2.5 nylon locknuts | 1 |  | Capstone Lab, Brown Hall | 10/23/2026 | | | 8.62 |
+| I26 | M4 × 20 mm screws | 1 |  | Capstone Lab, Brown Hall | 10/23/2026 | | | 6.88 |
+| I27 | M4 nylon locknuts | 1 |  | Capstone Lab, Brown Hall | 10/23/2026 | | | 4.92 |
+| I28 | Stainless hex standoff | 8 |  | Capstone Lab, Brown Hall | 10/23/2026 | | | 36.96 |
+| I29 | 8-32 × 9/16 in screws | 1 |  | Capstone Lab, Brown Hall | 10/23/2026 | | | 3.55 |
+| I30 | 8-32 nylon locknuts | 1 |  | Capstone Lab, Brown Hall | 10/23/2026 | | | 3.90 |
+| I31 | 8-32 × 11/16 in screws | 1 |  | Capstone Lab, Brown Hall | 10/23/2026 | | | 12.53 |
+| I32 | Micro USB OTG cable | 1 | Tech Cabin | Capstone Lab, Brown Hall | 10/23/2026 | | | 17.69 |
+| I33 | 8A UBEC 5V/6V | 1 | HENGE | Capstone Lab, Brown Hall | | | | 15.46 |
+| I34 | 13×5 propellers, MR (CCW) / MRP (CW) | | | Capstone Lab, Brown Hall | 10/23/2026 | | E1–E4. Broken in the 11-09 flip; chipped set replaced 11-17; left pair replaced after the 11-19 landing tip-over. Verify count on hand | |
+| I35 | Measuring tape | | | Capstone Lab, Brown Hall | 10/23/2026 | | Verify acquisition and condition | |
+| I36 | Pixhawk 2.4.8 flight controller (clone), ArduCopter 4.7.1. Replaces the Pixhawk 6C Mini in the design | 1 | | Capstone Lab, Brown Hall | 10/23/2026 | Used | E1–E4, failsafe. Micro-USB port broken (11-21); use telemetry or SD card | |
+| I37 | MicoAir MTF-01P optical flow + rangefinder. Replaces the Holybro H-Flow in the design | 1 | MicoAir | Capstone Lab, Brown Hall | 10/23/2026 | | E1, E2 | |
+| I38 | Laptop with pymavlink flight scripts (hover_test.py) and Mission Planner | 1 | Team member | Personal equipment (team member) | 10/23/2026 | Used | E1–E4, failsafe. Personal equipment | |
+| I39 | beyerdynamic MM 1 microphone | 1 | Audio program | | | | E5. Program-owned. | |
+| I40 | Xvive P1 phantom power supply |  | Acquisition to confirm | | | | Planned in design. Unused in E5. | |
+| I41 | Shure SLXD3 transmitter | 1 | Audio program | | | | E5. Supplied mic phantom power. Program-owned. | |
+| I42 | Shure SLXD4 receiver | 1 | Audio program | | | | E5. Program-owned. | |
+| I43 | Smaart subscription and analysis station | 1 | Audio program (subscription) | | | | E5. Program-owned subscription. Computer ownership to confirm. | |
+| I44 | Assembled custom frame/aircraft | | | Capstone Lab, Brown Hall | 10/23/2026 | | Verify acquisition and condition | |
+| I45 | Raspberry Pi Zero 2 WH | | | Capstone Lab, Brown Hall | 10/23/2026 | | Verify acquisition and condition | |
+| I46 | Holybro SiK telemetry radio kit | | | Capstone Lab, Brown Hall | 10/23/2026 | | Verify acquisition and condition | |
+| I47 | Teensy 4.1 and Audio Shield | 1 set | Bernie Friesel | | | | DSP prototype damaged during setup after buck converter polarity reversal. Personally funded and retained by Bernie. Shield condition to confirm. | |
+| I48 | Onboard DSP analog circuitry and ICs | 1 assembly | Bernie Friesel | | | | Built and personally funded by Bernie. Retained by Bernie. Output driver part and component condition to confirm. | |
+| I49 | Holybro M8N GPS module (u-blox NEO-M8N) | 1 | Holybro | Capstone Lab, Brown Hall | 10/23/2026 | | E1, E2 (speed check and comparison only) | |
+| I50 | Yamaha QL1 console | 1 | Audio program | | | | E5. Program-owned. | |
+| I51 | Focusrite Scarlett audio interface (4th Gen, two inputs) | 1 | Audio program | | | | E5. Program-owned. | |
+| I52 | JBL PRX loudspeaker | 1 | | | | | E5. Pink-noise playback. Exact model and ownership to confirm. | |
 
 **Recorded purchasing BOM total:** $1,001.38. Additional equipment costs and any replacement price adjustment are not included.
 
@@ -845,7 +845,7 @@ The following register is populated from the current purchasing BOM. All items a
 ### Final Inventory Check
 
 - [ ] Confirm every purchased, borrowed and assigned component is listed.
-- [ ] Confirm order IDs, dates, storage locations, costs and quantities.
+- [ ] Confirm received dates, storage locations, costs and quantities.
 - [ ] Record damaged, consumed, modified and returned items.
 - [ ] Reconcile physical inventory and clean laboratory stations.
 - [ ] Confirm final inventory with instructor/advisor.
