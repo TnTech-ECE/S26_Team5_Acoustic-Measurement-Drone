@@ -871,10 +871,10 @@ The following register is populated from the current purchasing BOM. All items a
 
 **Bernie Friesel**
 
-- **Build and integration:** I built the complete onboard DSP subsystem, including the IC circuitry, and paid for the prototype components.
-- **Experiment design and execution:** I ran the acoustic data collection and filter tests. I also helped design and run the position-accuracy experiment.
-- **Data analysis:** I analyzed the Smaart data.
-- **Reporting:** Contributed to writing and revising the experimental analysis report and updating the DSP entries of the component inventory.
+- **Build and integration:** I built and funded the onboard DSP prototype, including the microphone preamplifier, Teensy 4.1 and Audio Shield, and balanced output circuitry. After the prototype was damaged during test setup, I configured the Yamaha QL1 and Focusrite Scarlett to capture audio from the drone-mounted microphone in Smaart.
+- **Experiment design and execution:** I led the acoustic testing, including the 50% and 80% isolation-chamber runs, the motor-off pink-noise comparison with the 400 Hz high-pass filter on and off, and the compensated ground-spin and takeoff tests. I also helped design and run the position-accuracy experiment.
+- **Data analysis:** I analyzed the exported Smaart spectra to compare compensated ground spin and takeoff against the chamber references. I also compared the motor-off pink-noise captures to quantify how much the filter changed the PA signal we wanted to measure.
+- **Reporting:** I wrote and revised the acoustic experimental analysis, documented the change from onboard DSP to console-based testing, and compared the measurements with the original design requirements. I also updated the component inventory to record the prototype damage and distinguish personally funded parts from Audio Program equipment.
 
 **Jackson Phillips**
 
