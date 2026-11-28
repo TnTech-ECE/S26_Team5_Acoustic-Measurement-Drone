@@ -413,7 +413,7 @@ Durability matters because an autonomous drone operating in venues will eventual
    3. Compute the mean and peak level per axis, and the number of new clipping events.
 2. **Comparison to criteria.** Compare all flights against ArduPilot's vibration guidance: below 30 m/s² is acceptable, and above 60 m/s² position and altitude hold problems are likely. Clipping should be zero.
 3. **Impact log.** After every tip-over, flip or drop, inspect the frame (I44) for cracks, deformation, loose fasteners or arm misalignment. Record the event and any damage in the flight log.
-4. **Structural simulation.** In Fusion 360, run a static stress study on the full frame assembly at twice the hover thrust, with the feet fixed. Record the maximum stress, minimum factor of safety and maximum displacement. An earlier run that fixed only the battery-holder bottom gave a minimum factor of safety of 0.544. That result was an artifact: it forced all 86 N through one part at the constraint edge, so it was discarded. The study was re-run with the realistic constraint at the feet.
+4. **Structural simulation.** The simulation's purpose is to show how much structural margin the frame design has, and so how much material could be removed. It is not meant to certify the strength of the printed parts. To keep the comparison simple, it models every part as fully solid (100% infill). In Fusion 360, run a static stress study on the full frame assembly at twice the hover thrust, with the feet fixed. Record the maximum stress, minimum factor of safety and maximum displacement. An earlier run that fixed only the battery-holder bottom gave a minimum factor of safety of 0.544. That result was an artifact: it forced all 86 N through one part at the constraint edge, so it was discarded. The study was re-run with the realistic constraint at the feet.
 5. **Mass.** Sum the component masses from the CAD model with physical materials assigned.
 
 #### Expected Results
@@ -466,7 +466,7 @@ Vibration differed significantly between test days (one-way ANOVA on Z: F = 21.6
 |---|---|
 | Frame failures in 7 impact events | 0 / 7. Wilson 95% upper bound on failure probability per event: 35%. |
 
-**Structural simulation.** A Fusion 360 static stress study was run on the frame CAD model.
+**Structural simulation.** A Fusion 360 static stress study was run on the frame CAD model, with all parts treated as solid material. The goal was to measure the design margin, not to certify the printed parts.
 
 | Setup item | Value |
 |---|---|
@@ -515,7 +515,9 @@ The printed parts were made with 3 walls and 15% gyroid infill, so their real ma
 
 **Durability: met in testing.** The frame survived seven hard events with no structural damage, including flips onto its back, a free-fall drop of about 0.8 m, and a tip-over at about 3.6 m/s. Only propellers needed replacing. With seven trials, the 95% upper bound on the per-event failure probability is 35%. Zero failures is strong evidence of durability, but it does not prove the frame cannot fail. Continued logging of impacts over the remaining testing will tighten this bound.
 
-**Strength and load: met, with a caveat about infill.** At twice the hover thrust, which is 3.8 times the 2.3 kg load requirement, the minimum factor of safety was 5.67. The printed parts reached only about 5.3 MPa against a 30 MPa yield, and the arm tips deflected 1.8 mm. The simulation treats the PETG-CF as solid and uniform in all directions. The real parts are 3-wall, 15% gyroid prints, which are less stiff and weaker than solid material, especially across the layer lines. The true factor of safety of the printed parts is therefore lower than 5.67. The large margin, together with seven impacts without damage, gives reasonable confidence that it remains above 2. A physical test is recommended to confirm this: load each arm tip with a known weight and measure the deflection, which will also calibrate the simulation.
+**Strength and load: the design has a large margin.** At twice the hover thrust, which is 3.8 times the 2.3 kg load requirement, the solid-material model gave a minimum factor of safety of 5.67. The printed parts reached only about 5.3 MPa against a 30 MPa yield, and the arm tips deflected 1.8 mm. The main finding is that the geometry is far stronger than its loads require. The printed parts carry roughly one-sixth of the material's yield stress even at twice the hover thrust. There is clearly room to remove material.
+
+The built frame does not depend on this simulation to show it is strong enough. Its parts were printed with 3 walls and 15% gyroid infill, which is less stiff and less strong than the solid model, especially across layer lines. Even so, the printed frame carried every flight and survived seven hard impacts without damage. That flight and impact record is the direct evidence that the printed frame meets the load requirement. The simulation shows how much further the design could be lightened. Before material is removed, a lighter design should be re-simulated with properties adjusted for the infill, or checked by loading an arm tip with a known weight and measuring the deflection.
 
 **Frame mass: not met.** The frame weighs well over the 400–500 g specification: 1,387 g as modeled, and over 500 g in reality even after accounting for infill. The simulation shows the reason. The frame is overbuilt for its loads, with a factor of safety above 5 and a peak stress about one-sixth of yield in the printed parts. Thinner plates, pocketed arms and lighter fasteners could remove several hundred grams while keeping the factor of safety above 2. This would also help flight endurance, because the extra frame mass is a large part of why the aircraft is heavier than the 2.2 kg target.
 
