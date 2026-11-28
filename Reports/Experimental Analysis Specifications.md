@@ -883,7 +883,7 @@ The following register is populated from the current purchasing BOM. All items a
 - **Data analysis:** Organized and analyzed the positional accuracy data, calculated improvements following recalibration, and generated graphs and tables to illustrate the experimental results. Analyzed flight time data to estimate overall flight endurance.
 - **Reporting:** Contributed to writing and revising the experimental analysis report, including the positional accuracy results, flight endurance analysis, and graphical representations of the collected data.
 
-  **Mashoud Moussa Modi**
+**Mashoud Moussa Modi**
 
 - **Frame design and development:** Developed the original H-frame design concept for the drone, considering structural stability, weight distribution, component placement, and durability. Assisted in modeling and refining the frame in Fusion 360 to accommodate the drone's internal components and propulsion system.
 - **Build and integration:** Assisted in the 3D printing and fabrication of the drone frame using carbon fiber-reinforced PETG, helping bring the original design concept into a functional physical prototype.
