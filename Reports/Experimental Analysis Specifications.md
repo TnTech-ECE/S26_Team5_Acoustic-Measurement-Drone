@@ -590,21 +590,53 @@ The extrapolation also has limits:
 
 A direct test is recommended: at least three hovers flown from a full charge down to the reserve, each timed. That would replace the extrapolation with measured values. Each added flight narrows the interval quickly. With three flights and the same spread, the t multiplier drops from 12.7 to 4.3.
 
+### Supporting Analysis – Link-Loss Failsafe and Emergency Stop
+
+The conceptual design requires a safe landing or shutdown if communication fails, and an emergency shutdown function. In the tested configuration, the laptop sends every command over the SiK telemetry radio (I46), and there is no separate RC receiver. Loss of that link is therefore the most likely communication failure.
+
+**Configuration.** `FS_GCS_ENABLE = 5` (land when the ground-station link is lost), `FS_GCS_TIMEOUT = 5 s`, `FS_OPTIONS = 0`. Pressing the K key in the flight script sends a forced disarm, which stops the motors immediately in any flight mode.
+
+**Procedure (2026-11-09, propellers removed).**
+1. Arm the aircraft with the flight script running a hover sequence.
+2. Disconnect the ground telemetry radio from the laptop while the aircraft is in its "hover" state.
+3. Wait without operator input, then read the flight controller's final mode and arm state.
+
+**Result.** After the timeout, the flight controller switched to LAND (mode 9) and then disarmed on its own, with no operator input. The flight script reported the lost link and exited cleanly.
+
+| Function | Trials | Result |
+|---|---:|---|
+| Link loss → LAND → disarm (propellers off) | 1 | 1 / 1 correct (Wilson 95% CI 21–100%) |
+| Emergency stop (K) | Bench test on 11-09; in-flight presses on 11-19 and 11-22 | The motors stopped on every recorded press, including one accidental press at 0.8 m |
+
+*Table 16. Failsafe and emergency-stop results.*
+
+**Interpretation.** The required behavior was shown once. One trial verifies the configuration but gives little statistical confidence: the lower bound of the interval is 21%. The test should be repeated at least twice more under the final configuration, which uses the EAGLENest controller and its own link. It should also be repeated with the propellers on, at low height, over a soft surface. The emergency stop worked every time it was used. The accidental in-flight press shows it needs protection against unintended activation, such as a double-press or a guarded button on the handheld controller.
+
 ## Summary of Experimental Results
 
-| Critical success criterion | Experimental finding | Status |
-|---|---|---|
-| Autonomous travel to specified measurement locations | 26 independent travel trials | Demonstrated for tested routes |
-| Positional accuracy | Mean endpoint error reduced by 57.68% following recalibration | Improved; landing tolerance not yet established |
-| Acoustic data acquisition | Unfiltered Smaart measurements obtained at 50% and 80% throttle | Demonstrated under chamber conditions |
-| Reduction of propulsion noise during measurements | Low-frequency interference characterized; onboard filter not implemented | Landing-based approach requires validation |
-| Improved acoustic data collection efficiency | No comparison against manual microphone relocation was conducted | Not yet verified |
+| Requirement | Experiment | Key result (95% confidence where applicable) | Status |
+|---|---|---|---|
+| Waypoint accuracy ±0.5 m | E1 | Mean error 9.01 → 3.81 ft after recalibration (p = 0.005); 4 / 13 landings within 0.5 m (13–58%); scatter after scale correction ≈ 0.6–0.8 m SD | **Not met.** Improved significantly; needs final position correction or an approved landing tolerance |
+| Predefined route without manual input | E1 | 26 / 26 recorded trials completed autonomously; 1 additional flight failed from a compass fault | **Met** for tested routes; compass checks recommended |
+| Position hold without GPS | E2 | Flow hold within 0.32 m in 4 / 4 holds; GPS spread 17× larger (9–33×, p < 0.001) | **Met** (outdoors, grass) |
+| 360° obstacle scanning, correct direction | E3 | Correct direction after orientation fix; 315° coverage (front blocked) | **Partially met** |
+| Detect obstacles within 6 m | E3 | Returns to 11.6 m (median per flight); people detected 1.1–4.8 m | **Met by sensor**; person-at-distance test pending |
+| LiDAR data reliability | E3 | 97.8% → 48.8% availability after tip-over and near sunset (p < 0.001) | **Not met.** Cause to be isolated |
+| 3 m obstacle standoff | E3 | Avoidance correct in replay; not flown with corrected orientation; controller gives warnings only | **Not met** |
+| Vibration isolation | E4 | 54 / 54 flights below 30 m/s² (93–100%); peak 21.1 m/s² | **Met** |
+| Durability / minimum load 2.3 kg | E4 | 0 / 7 impacts damaged the frame; FEA factor of safety 5.67 at 86.4 N | **Met** |
+| Frame mass 400–500 g | E4 | 1,387 g modeled; > 500 g printed | **Not met.** Large structural margin allows lightening |
+| Audio acquisition into Smaart | E5 | See E5 | See E5 |
+| Flight time ≥ 18 min | Supporting | 27.9 min extrapolated; 95% CI 17.5–38.4 min (n = 2) | **Promising, not demonstrated** |
+| Safe landing on link loss; emergency stop | Supporting | Link loss → LAND → disarm (1 / 1); emergency stop worked on every press | **Met in a single test.** Repeat on final configuration |
 
-The results demonstrate that EAGLE can autonomously travel specified distances and acquire acoustic data wirelessly. Recalibration substantially reduced endpoint error, although wind and remaining systematic positioning errors limit repeatability. Acoustic testing identified propulsion noise as a limitation of airborne measurements. The revised approach of landing before collecting acoustic data is intended to eliminate this noise at its source when the motors are stopped. External console filtering is a future objective rather than a demonstrated result.
+*Table 17. Summary of results against the success criteria.*
 
-The two primary experiments provide evidence of progress toward the revised project objective, but they do not establish that the complete system is more efficient than manual acoustic data collection. Further testing should compare the total time required to collect valid measurements at identical locations using the drone and a human operator, including travel, landing, settling and measurement time. At least three comparable routes per method should be evaluated. Landing accuracy should also be measured independently, and motor-off acoustic measurements should be compared against a stationary reference microphone.
+The experiments show that EAGLE's flight platform meets its core navigation requirements in the tested conditions. The drone flew every commanded route autonomously and landed near its target, and it held position on optical flow far more precisely than GPS allowed (E2). Recalibrating the optical-flow scale cut the landing error significantly (E1). The remaining random scatter of about 0.6–0.8 m means that the ±0.5 m tolerance needs either a final correction step or a tolerance agreed with the customer for acoustic positions. The frame is stiff, low in vibration and very durable, but it is roughly three times its mass target. The FEA shows a large structural margin, so lightening the frame is the clearest path to more flight time.
 
-The team reported qualitative obstacle avoidance using LiDAR, but quantitative clearance and detection performance remain unverified. The custom handheld controller has not yet been connected to the aircraft; the autonomous travel experiments used computer-based flight software. These are integration limitations, not separate completed experiments. Supporting endurance estimates are promising but require direct validation. The revised success criteria and any changes to the original conceptual design should be confirmed with the instructor/advisor.
+The largest open risks are in obstacle handling. The LiDAR reports correct directions, but its data dropped to about half availability in the final session, and automatic avoidance has not been flown in its corrected form. Until these are resolved, the system should be operated with a human observer and the controller's obstacle warnings.
+
+These experiments do not yet show that the complete system is more efficient than manual acoustic data collection. Further testing should compare the total time to collect valid measurements at the same locations using the drone and a human operator, including travel, landing, settling and measurement time, with at least three comparable routes per method. Motor-off acoustic measurements should also be compared against a stationary reference microphone. The custom handheld controller (EAGLENest) carries the commands, parameters and safety rules proven in these tests, but it has not yet flown the aircraft; all experiments used the laptop flight scripts. Indoor testing on a venue-representative floor is the next major step. The revised success criteria and changes from the conceptual design should be confirmed with the instructor/advisor.
 
 ## Documenting and Tracking Components
 
@@ -621,14 +653,14 @@ The following register is populated from the current purchasing BOM. Additional 
 | I07 | Tactile pushbutton assortment | 1 | TWTADE |  | | | | | 8.99 |
 | I08 | Heat shrink kit | 1 | Ginsco |  | | | | | 8.49 |
 | I09 | M2/M3 standoff kit | 1 | FOSA Store |  | | | | | 12.99 |
-| I10 | 380KV brushless motor | 4 | Buddy RC |  | | | | | 247.96 |
+| I10 | SunnySky V4008 380KV brushless motor | 4 | Buddy RC |  | | | | | 247.96 |
 | I11 | PM02 V3 power module | 1 | Holybro |  | | | | | 24.99 |
 | I12 | 1.25 mm connector kit | 1 | YUYING |  | | | | | 10.99 |
 | I13 | 5A BEC distribution board | 1 | TFBEJUMILT |  | | | | | 45.89 |
-| I14 | 40A 2–6S brushless ESC | 4 | DYSRC |  | | | | | 85.60 |
+| I14 | DYS 40A 2–6S brushless ESC | 4 | DYSRC |  | | | | | 85.60 |
 | I15 | 6S 8000mAh battery | 1 | Tattu G |  | | | | | 161.99 |
 | I16 | 5000mAh USB-C power bank | 1 | Nitecore |  | | | | | 39.95 |
-| I17 | Replacement LiDAR (Amazon ASIN B0CMTXV5RC; model to confirm) | 1 | Amazon; seller to confirm | ASIN B0CMTXV5RC | | | | | 74.99 |
+| I17 | SLAMTEC RPLIDAR C1 2D LiDAR (Amazon ASIN B0CMTXV5RC) | 1 | Amazon; seller to confirm | ASIN B0CMTXV5RC | | | | | 74.99 |
 | I18 | SPDT toggle switch | 1 | E-Switch |  | | | | | 2.93 |
 | I19 | 2-axis analog joystick | 2 | Adafruit |  | | | | | 11.90 |
 | I20 | MCP3008 10-bit SPI ADC | 1 | Microchip Technology |  | | | | | 3.12 |
@@ -645,11 +677,11 @@ The following register is populated from the current purchasing BOM. Additional 
 | I31 | 8-32 × 11/16 in screws | 1 |  |  | | | | | 12.53 |
 | I32 | Micro USB OTG cable | 1 | Tech Cabin |  | | | | | 17.69 |
 | I33 | 8A UBEC 5V/6V | 1 | HENGE |  | | | | | 15.46 |
-| I34 | Propellers | | | | | | | Verify acquisition and condition | |
+| I34 | 13×5 propellers, MR (CCW) / MRP (CW) | | | | | | | E1–E4. Broken in the 11-09 flip; chipped set replaced 11-17; left pair replaced after the 11-19 landing tip-over. Verify count on hand | |
 | I35 | Measuring tape | | | | | | | Verify acquisition and condition | |
-| I36 | Pixhawk 6C Mini | | | | | | | Verify acquisition and condition | |
-| I37 | Optical flow sensor | | | | | | | Verify acquisition and condition | |
-| I38 | Computer with ArduPilot flight software | | | | | | | Verify acquisition and condition | |
+| I36 | Pixhawk 2.4.8 flight controller (clone), ArduCopter 4.7.1. Replaces the Pixhawk 6C Mini in the design | 1 | | | | | Used | E1–E4, failsafe. Micro-USB port broken (11-21); use telemetry or SD card | |
+| I37 | MicoAir MTF-01P optical flow + rangefinder. Replaces the Holybro H-Flow in the design | 1 | MicoAir | | | | | E1, E2 | |
+| I38 | Laptop with pymavlink flight scripts (hover_test.py) and Mission Planner | 1 | Team member | | | | Used | E1–E4, failsafe. Personal equipment | |
 | I39 | Beyerdynamic MM 1 microphone | | | | | | | Verify acquisition and condition | |
 | I40 | Xvive P1 phantom power supply | | | | | | | Verify acquisition and condition | |
 | I41 | Shure wireless transmitter | | | | | | | Verify acquisition and condition | |
@@ -660,6 +692,7 @@ The following register is populated from the current purchasing BOM. Additional 
 | I46 | Holybro SiK telemetry radio kit | | | | | | | Verify acquisition and condition | |
 | I47 | Teensy 4.1 and Audio Shield (design equipment; status to confirm) | | | | | | | Verify acquisition and condition | |
 | I48 | THAT1510/THAT1646 circuitry (design equipment; status to confirm) | | | | | | | Verify acquisition and condition | |
+| I49 | Holybro M8N GPS module (u-blox NEO-M8N) | 1 | Holybro | | | | | E1, E2 (speed check and comparison only) | |
 
 **Recorded purchasing BOM total:** $1,001.38. Additional equipment costs and any replacement price adjustment are not included.
 
@@ -667,9 +700,13 @@ The following register is populated from the current purchasing BOM. Additional 
 
 | Experiment | Inventory items | Condition changes / damage | Return or storage status |
 |---|---|---|---|
-| E1 | I10, I11, I13–I15, I17, I34–I38 | | |
+| E1 – Position accuracy | I10, I11, I13–I15, I34–I38, I44, I46, I49 | Propellers per I34 notes. Excluded 11-23 tip-over: no frame damage | |
+| E2 – Position hold | I10, I11, I13–I15, I34, I36–I38, I44, I46, I49 | None | |
+| E3 – LiDAR | I17, I36, I38, I44, I46 | LiDAR data availability degraded after 11-23 tip-over; connector and mount to inspect | |
+| E4 – Frame | I03, I04, I10, I14, I34, I36, I44 | 7 impacts, no frame damage; propellers per I34 | |
 | E5 | I10, I14, I15, I34, I38–I43 | | |
 | Supporting endurance flights | I10, I11, I13–I15, I34, I44 | No propulsion failures reported; physical condition to confirm | |
+| Supporting failsafe test | I10, I14, I15, I36, I38, I46 (propellers removed) | None | |
 
 ### Final Inventory Check
 
