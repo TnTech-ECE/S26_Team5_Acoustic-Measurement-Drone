@@ -546,7 +546,7 @@ The microphone stayed in the same mounting position on the drone for all tests. 
 
 Each of the seven unique captures has one tab-delimited Smaart RTA export with 8,192 frequency bins, spaced approximately 2.93 Hz apart, and columns for frequency in hertz, level in dB, and peak in dB. The exported grid extends to 24 kHz. The experiments used the broadband RTA view shown in the screenshots. Data-bin coverage and usable measurement bandwidth are evaluated separately. The dataset contains one saved capture per condition. Averaging settings and capture durations are undocumented.
 
-For the band comparisons, the analysis sums the linear power equivalents of the exported **Level** values using the lower edge inclusive and upper edge exclusive. For a test capture and its reference, the reported difference is **10 log₁₀(Σ10^(L_test/10) / Σ10^(L_ref/10))**. Negative values mean the test capture measured lower. Values are rounded to 0.1 dB after calculation.
+For each frequency band, we combined the exported Smaart levels on a linear power scale and reported the difference between the test and reference captures in dB. Negative values indicate a lower level in the test capture.
 
 #### E5.1 — Isolated propulsion noise
 
@@ -568,7 +568,13 @@ The Shure transmitter supplied phantom power to the MM 1 in the chamber and cons
 
 The engineering expectation was strong low-frequency propulsion content, with the spectrum changing between the two operating points.
 
-> **Figure placeholder — Chamber references.** Add the 50% and 80% Smaart screenshots or the combined chamber plot.
+![50% Power in Isolation Chamber](Images/experimental/Hover_50%_Iso.png)
+
+*Figure 9: 50% Power in Isolation Chamber*
+
+![80% Power in Isolation Chamber](Images/experimental/Hover_80%_Iso.png)
+
+*Figure 10: 80% Power in Isolation Chamber*
 
 Both chamber traces showed strong low-frequency energy, supporting further investigation of low-frequency compensation. The 80% screenshot shows a 5.0 dB annotation. Its meaning is unconfirmed, so calculations use the text export as recorded with no offset correction.
 
@@ -597,7 +603,9 @@ Measure how the 400 Hz HPF affects the wanted PA signal. The expected result was
 | 1–4 kHz | −6.7 dB |
 | 4–10 kHz | −1.4 dB |
 
-> **Figure placeholder — Motor-off pink-noise comparison.** Add the Smaart overlay with the 400 Hz HPF on and off.
+![Motors off with pink-noise comp vs uncomp](Images/experimental/Pink_comp_VS_Uncomp.png)
+
+*Figure 11: Compensated verse Uncompensated System against Pink-Noise*
 
 ##### Interpretation
 
@@ -633,9 +641,15 @@ The operating captures were expected to show measurable audio in Smaart, with lo
 | 4–10 kHz | +18.7 dB | +17.4 dB |
 | 10–20 kHz | +14.0 dB | +19.8 dB |
 
-> **Figure placeholder — Compensated operating captures.** Add the ground-spin and takeoff screenshots with pink noise off.
+![Compensater on while drone is taking off](Images/experimental/Take_Off_Comp.png)
 
-> **Figure placeholder — Compensated takeoff with pink noise.** Add the comparison against the uncompensated motor-off pink-noise baseline.
+*Figure 12: Compensated System during drone Taking Off*
+
+
+
+![Compensater vs no compensater on with pink noise while drone is taking off](Images/experimental/Comp_Pink_Take_off_VS_Pink_Uncomp.png)
+
+*Figure 12: Compensater vs No Compensater with Pink-Noise while drone is Taking Off*
 
 ##### Interpretation
 
