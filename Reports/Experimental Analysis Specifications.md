@@ -1,6 +1,8 @@
 
 
 
+
+
 # Experimental Analysis
 
 ## Introduction
@@ -684,7 +686,7 @@ For validation, collect at least three independent matched filter-on and filter-
 
 #### Conclusion
 
-The tests characterized isolated propulsion noise and demonstrated that the console-based chain could deliver a measurable signal to Smaart during ground spin and takeoff. The 400 Hz HPF produced the largest reductions in the motor-off PA signal below 250 Hz and also changed the wanted signal inside the specified measurement bands. The chamber-reference results exceeded ±3 dB in most bands. A matched reference test is needed to determine whether onboard compensation can improve measurement quality while preserving the required frequency response.
+We used the QL1 to keep testing after the onboard DSP prototype failed. Smaart captured audio during ground spin and takeoff. With the motors off, the 400 Hz high-pass filter cut the PA pink noise most below 250 Hz and also reduced it within the intended measurement band. Most operating levels differed from the chamber references by more than 3 dB. A comparison with a stationary reference microphone is still needed to verify measurement accuracy.
 
 #### Supporting files
 
@@ -763,7 +765,7 @@ The conceptual design requires a safe landing or shutdown if communication fails
 
 *Table 17. Summary of results against the success criteria.*
 
-The experiments show that EAGLE's flight platform meets its core navigation requirements in the tested conditions. The drone flew every commanded route autonomously and landed near its target, and it held position on optical flow far more precisely than GPS allowed (E2). Recalibrating the optical-flow scale cut the landing error significantly (E1). The remaining random scatter of about 0.6–0.8 m means that the ±0.5 m tolerance needs either a final correction step or a tolerance agreed with the customer for acoustic positions. The frame is stiff, low in vibration and very durable, but it is roughly three times its mass target. The FEA shows a large structural margin, so lightening the frame is the clearest path to more flight time.
+EAGLE completed 26 recorded routes autonomously, with one additional flight interrupted by a compass fault. Optical flow held position more consistently than GPS (E2). After recalibration, mean landing error dropped from 9.01 ft to 3.81 ft, and 4 of 13 landings fell within 0.5 m of the target (E1). The remaining random scatter of about 0.6–0.8 m means that the ±0.5 m tolerance needs either a final correction step or a tolerance agreed with the customer for acoustic positions. The frame is stiff, low in vibration and very durable, but it is roughly three times its mass target. The FEA shows a large structural margin, so lightening the frame is the clearest path to more flight time.
 
 The largest open risks are in obstacle handling. The LiDAR reports correct directions, but its data dropped to about half availability in the final session, and automatic avoidance has not been flown in its corrected form. Until these are resolved, the system should be operated with a human observer and the controller's obstacle warnings.
 
@@ -870,8 +872,8 @@ The following register is populated from the current purchasing BOM. All items a
 **Bernie Friesel**
 
 - **Build and integration:** I built the complete onboard DSP subsystem, including the IC circuitry, and paid for the prototype components.
-- **Experiment design:** Conducted all experiments for the acousic gathering and testing of the proposed filter. Helped conduct and desing the experiemnt for position accuracy.
-- **Data analysis:** Analyzed all the data collected by SMAART
+- **Experiment design and execution:** I ran the acoustic data collection and filter tests. I also helped design and run the position-accuracy experiment.
+- **Data analysis:** I analyzed the Smaart data.
 - **Reporting:** Contributed to writing and revising the experimental analysis report and updating the DSP entries of the component inventory.
 
 **Jackson Phillips**
