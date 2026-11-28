@@ -891,3 +891,10 @@ The following register is populated from the current purchasing BOM. All items a
 - **Frame vibration and durability (Experiment 4):** Conducted the experimental evaluation of the frame's vibration, structural strength, stiffness, and durability. Evaluated vibration levels across flight tests, structural performance following impacts, finite element analysis (FEA) results, and frame mass against the original design requirements.
 - **Data analysis:** Analyzed the frame's experimental performance, identified areas for improvement, and evaluated opportunities to reduce frame weight while maintaining sufficient structural strength and durability.
 - **Reporting:** Contributed to writing and revising the experimental analysis report, with primary responsibility for Experiment 4 – Frame Vibration and Durability, including the experimental procedures, results, interpretation, limitations, and recommendations for future improvements.
+
+**Sean Ike**
+
+- **Controller design and development:** Designed and built the EAGLENest handheld drone controller, integrating the Raspberry Pi, touchscreen display, joysticks, telemetry radio, power system, and supporting electronics into a functional controller subsystem.
+- **Software:** Developed the EAGLENest controller software to provide operator controls, telemetry and flight-status monitoring, and safety functions. Incorporated the flight commands, parameters, and safety rules established during the team's testing into the controller software.
+- **Experiment execution:** Assisted with the setup and execution of most of the team's experiments, including testing conducted independently of the handheld controller. Supported hands-on flight testing, observations, and collection of experimental measurements alongside other team members.
+- **Integration and testing:** Helped integrate the controller subsystem with the drone's telemetry and control architecture and supported evaluation of the overall system during experimental development.
