@@ -1,3 +1,6 @@
+
+
+
 # Experimental Analysis
 
 ## Introduction
@@ -568,13 +571,13 @@ The Shure transmitter supplied phantom power to the MM 1 in the chamber and cons
 
 The engineering expectation was strong low-frequency propulsion content, with the spectrum changing between the two operating points.
 
-![50% Power in Isolation Chamber](Images/experimental/Hover_50%_Iso.png)
+![50% throttle in the isolation chamber](Images/experimental/Hover_50_Iso.png)
 
-*Figure 9: 50% Power in Isolation Chamber*
+*Figure 9. Uncompensated propulsion-noise spectrum at nominal 50% throttle in the isolation chamber.*
 
-![80% Power in Isolation Chamber](Images/experimental/Hover_80%_Iso.png)
+![80% throttle in the isolation chamber](Images/experimental/Hover_80_Iso.png)
 
-*Figure 10: 80% Power in Isolation Chamber*
+*Figure 10. Uncompensated propulsion-noise spectrum at nominal 80% throttle in the isolation chamber.*
 
 Both chamber traces showed strong low-frequency energy, supporting further investigation of low-frequency compensation. The 80% screenshot shows a 5.0 dB annotation. Its meaning is unconfirmed, so calculations use the text export as recorded with no offset correction.
 
@@ -603,9 +606,9 @@ Measure how the 400 Hz HPF affects the wanted PA signal. The expected result was
 | 1–4 kHz | −6.7 dB |
 | 4–10 kHz | −1.4 dB |
 
-![Motors off with pink-noise comp vs uncomp](Images/experimental/Pink_comp_VS_Uncomp.png)
+![Motor-off pink-noise spectra with the 400 Hz high-pass filter on and off](Images/experimental/Pink_comp_VS_Uncomp.png)
 
-*Figure 11: Compensated verse Uncompensated System against Pink-Noise*
+*Figure 11. Motor-off pink-noise spectra with and without the 400 Hz high-pass filter.*
 
 ##### Interpretation
 
@@ -641,15 +644,15 @@ The operating captures were expected to show measurable audio in Smaart, with lo
 | 4–10 kHz | +18.7 dB | +17.4 dB |
 | 10–20 kHz | +14.0 dB | +19.8 dB |
 
-![Compensater on while drone is taking off](Images/experimental/Take_Off_Comp.png)
+![Compensated takeoff spectrum without PA pink noise](Images/experimental/Take_Off_Comp.png)
 
-*Figure 12: Compensated System during drone Taking Off*
+*Figure 12. Takeoff spectrum with the 400 Hz high-pass filter enabled and PA pink noise off.*
 
 
 
-![Compensater vs no compensater on with pink noise while drone is taking off](Images/experimental/Comp_Pink_Take_off_VS_Pink_Uncomp.png)
+![Compensated takeoff with pink noise versus the uncompensated motor-off pink-noise baseline](Images/experimental/Comp_Pink_Take_off_VS_Pink_Uncomp.png)
 
-*Figure 12: Compensater vs No Compensater with Pink-Noise while drone is Taking Off*
+*Figure 13. Compensated takeoff with PA pink noise compared with the uncompensated pink-noise baseline recorded with the motors off.*
 
 ##### Interpretation
 
