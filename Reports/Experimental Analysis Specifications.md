@@ -471,7 +471,7 @@ Vibration differed significantly between test days (one-way ANOVA on Z: F = 21.6
 | Setup item | Value |
 |---|---|
 | Materials | PETG-CF for the 8 printed frame parts (E = 3.0 GPa, yield 30 MPa, ν = 0.38, 1,300 kg/m³); TPU for the 4 landing legs; steel for the standoffs |
-| Load | 86.4 N total upward thrust (21.6 N per motor), applied on the motor-screw faces of the 4 motor mounts. This is twice the hover thrust of a 4.4 kg aircraft (4.4 kg × 9.81 m/s² × 2). |
+| Load | 86.4 N total upward thrust (21.6 N per motor), applied on the motor-screw faces of the 4 motor mounts. This is twice the hover thrust of a 4.4 kg aircraft (4.4 kg × 9.81 m/s² × 2). That mass is a deliberate upper bound: the flying aircraft is under 4 kg, so the load is more than twice its actual hover thrust. |
 | Constraint | Bottoms of the 4 landing-gear feet fixed |
 | Simplifications | Screws and nuts removed; parts joined with bonded contacts; standoffs kept as the load path between the plates; solid (100% infill) material |
 
@@ -488,7 +488,7 @@ Vibration differed significantly between test days (one-way ANOVA on Z: F = 21.6
 *Table 14. FEA results.*
 
 ![FEA safety factor](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E4_FEA_safety_factor.png)
-*Figure 6: Factor-of-safety plot under twice the hover thrust (86.4 N). The minimum factor of safety is 5.67, and the whole frame is above Fusion's upper limit of 4.0.*
+*Figure 6: Factor-of-safety plot at 86.4 N, more than twice the hover thrust. The minimum factor of safety is 5.67, and the whole frame is above Fusion's upper limit of 4.0.*
 
 ![FEA von Mises stress](https://github.com/TnTech-ECE/S26_Team5_Acoustic-Measurement-Drone/blob/Rough_Draft_Project/Reports/Images/experimental/E4_FEA_von_mises.png)
 *Figure 7: Von Mises stress (MPa). The 36.5 MPa peak is in the steel standoffs. The printed parts stay below about 5.3 MPa, so they appear uniformly blue on this scale.*
@@ -515,7 +515,7 @@ The printed parts were made with 3 walls and 15% gyroid infill, so their real ma
 
 **Durability: met in testing.** The frame survived seven hard events with no structural damage, including flips onto its back, a free-fall drop of about 0.8 m, and a tip-over at about 3.6 m/s. Only propellers needed replacing. With seven trials, the 95% upper bound on the per-event failure probability is 35%. Zero failures is strong evidence of durability, but it does not prove the frame cannot fail. Continued logging of impacts over the remaining testing will tighten this bound.
 
-**Strength and load: the design has a large margin.** At twice the hover thrust, which is 3.8 times the 2.3 kg load requirement, the solid-material model gave a minimum factor of safety of 5.67. The printed parts reached only about 5.3 MPa against a 30 MPa yield, and the arm tips deflected 1.8 mm. The main finding is that the geometry is far stronger than its loads require. The printed parts carry roughly one-sixth of the material's yield stress even at twice the hover thrust. There is clearly room to remove material.
+**Strength and load: the design has a large margin.** At 86.4 N, which is more than twice the hover thrust and 3.8 times the 2.3 kg load requirement, the solid-material model gave a minimum factor of safety of 5.67. The printed parts reached only about 5.3 MPa against a 30 MPa yield, and the arm tips deflected 1.8 mm. The main finding is that the geometry is far stronger than its loads require. The printed parts carry roughly one-sixth of the material's yield stress even at this load. There is clearly room to remove material.
 
 The built frame does not depend on this simulation to show it is strong enough. Its parts were printed with 3 walls and 15% gyroid infill, which is less stiff and less strong than the solid model, especially across layer lines. Even so, the printed frame carried every flight and survived seven hard impacts without damage. That flight and impact record is the direct evidence that the printed frame meets the load requirement. The simulation shows how much further the design could be lightened. Before material is removed, a lighter design should be re-simulated with properties adjusted for the infill, or checked by loading an arm tip with a known weight and measuring the deflection.
 
@@ -580,7 +580,15 @@ $$
 t_{estimated}=\frac{t_{flight}}{1-SOC_{remaining}/100}
 $$
 
-The mean estimated full-discharge endurance is 27.94 minutes, or approximately 22.35 minutes with an assumed 20% charge reserve. These estimates suggest that the original 18–20 minute endurance objective may be achievable, but neither recorded flight directly demonstrated that duration. The mean row is calculated from the two flights and is not a third independent trial. Battery charge indication, wind, payload and flight profile may affect the estimate. No propulsion failures were reported. The anticipated final mass is approximately 3 kg if onboard DSP is omitted; actual takeoff mass remains to be measured.
+The mean estimated full-discharge endurance is 27.94 minutes, or approximately 22.35 minutes with an assumed 20% charge reserve. These estimates suggest that the original 18–20 minute endurance objective may be achievable, but neither recorded flight directly demonstrated that duration. The mean row is calculated from the two flights and is not a third independent trial. Battery charge indication, wind, payload and flight profile may affect the estimate. No propulsion failures were reported. The aircraft's flying mass is under 4 kg. [Team to record the exact weighed mass.]
+
+**Statistical confidence.** Two flights give a mean full-discharge endurance of 27.9 min (SD 1.17 min). With n = 2, the 95% t-interval is wide: 17.5 to 38.4 min, because the t multiplier for one degree of freedom is 12.71. With the 20% reserve applied, the interval is 14.0 to 30.7 min. The lower bound of the full-discharge interval falls just below the 18 min requirement. The data are therefore consistent with meeting the requirement, but they do not demonstrate it at 95% confidence.
+
+The extrapolation also has limits:
+- It assumes the remaining-charge percentage falls in proportion to flight time. Charge estimates based on pack voltage are not linear.
+- The 18–20 min estimate in the design was made for a 2.2 kg aircraft, and the built aircraft is heavier.
+
+A direct test is recommended: at least three hovers flown from a full charge down to the reserve, each timed. That would replace the extrapolation with measured values. Each added flight narrows the interval quickly. With three flights and the same spread, the t multiplier drops from 12.7 to 4.3.
 
 ## Summary of Experimental Results
 
