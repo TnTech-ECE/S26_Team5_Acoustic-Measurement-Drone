@@ -856,3 +856,10 @@ The following register is populated from the current purchasing BOM. All items a
 - **Experiment design:** Conducted all experiments for the acousic gathering and testing of the proposed filter. Helped conduct and desing the experiemnt for position accuracy.
 - **Data analysis:** Analyzed all the data collected by SMAART
 - **Reporting:** Contributed to writing and revising the experimental analysis report and updating the DSP entries of the component inventory.
+
+**Jackson Phillips**
+
+- **Build and integration:** Assisted in the construction and integration of the power and propulsion subsystem and gathered weight data for the individual drone components.
+- **Experiment design:** Assisted in conducting the positional accuracy experiments by measuring the drone's displacement from its intended position using a measuring tape. Conducted flight endurance testing and recorded flight times and remaining battery percentages.
+- **Data analysis:** Organized and analyzed the positional accuracy data, calculated improvements following recalibration, and generated graphs and tables to illustrate the experimental results. Analyzed flight time data to estimate overall flight endurance.
+- **Reporting:** Contributed to writing and revising the experimental analysis report, including the positional accuracy results, flight endurance analysis, and graphical representations of the collected data.
