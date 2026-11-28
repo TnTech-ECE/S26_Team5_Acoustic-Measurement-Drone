@@ -30,7 +30,7 @@
 | At least 18 minutes of flight time (Power and Propulsion) | Supporting | Flight time and remaining charge | Estimated endurance ≥ 18 min |
 | Safe landing or shutdown on communication failure (Conceptual Design) | Supporting | Flight controller response to loss of the telemetry link | Controller enters LAND and disarms without operator input |
 
-**Instructor/advisor approval:** [Team to document approval, date, and revised acceptance criteria.]
+**Instructor/advisor approval:** [BERNIE ANSWER]
 
 ### Statistical Methods
 
@@ -507,7 +507,7 @@ Vibration differed significantly between test days (one-way ANOVA on Z: F = 21.6
 
 *Table 15. Frame mass breakdown from CAD.*
 
-The printed parts were made with 3 walls and 15% gyroid infill, so their real mass is lower than the solid-model value. However, the legs and hardware alone weigh about 347 g. To stay within the 500 g limit, the printed parts would therefore have to weigh no more than about 153 g, which is 15% of their solid mass. Three perimeter walls on every part rule that out. The frame does not meet the 400–500 g specification, whatever the exact printed weight. [Team to weigh the frame to report the actual value.]
+The printed parts were made with 3 walls and 15% gyroid infill, so their real mass is lower than the solid-model value. However, the legs and hardware alone weigh about 347 g. To stay within the 500 g limit, the printed parts would therefore have to weigh no more than about 153 g, which is 15% of their solid mass. Three perimeter walls on every part rule that out. The frame does not meet the 400–500 g specification, whatever the exact printed weight.
 
 #### Interpretation and Conclusions
 
@@ -580,7 +580,7 @@ $$
 t_{estimated}=\frac{t_{flight}}{1-SOC_{remaining}/100}
 $$
 
-The mean estimated full-discharge endurance is 27.94 minutes, or approximately 22.35 minutes with an assumed 20% charge reserve. These estimates suggest that the original 18–20 minute endurance objective may be achievable, but neither recorded flight directly demonstrated that duration. The mean row is calculated from the two flights and is not a third independent trial. Battery charge indication, wind, payload and flight profile may affect the estimate. No propulsion failures were reported. The aircraft's flying mass is under 4 kg. [Team to record the exact weighed mass.]
+The mean estimated full-discharge endurance is 27.94 minutes, or approximately 22.35 minutes with an assumed 20% charge reserve. These estimates suggest that the original 18–20 minute endurance objective may be achievable, but neither recorded flight directly demonstrated that duration. The mean row is calculated from the two flights and is not a third independent trial. Battery charge indication, wind, payload and flight profile may affect the estimate. No propulsion failures were reported. The anticipated final mass is approximately 3 kg if onboard DSP is omitted; actual takeoff mass remains to be measured.
 
 **Statistical confidence.** Two flights give a mean full-discharge endurance of 27.9 min (SD 1.17 min). With n = 2, the 95% t-interval is wide: 17.5 to 38.4 min, because the t multiplier for one degree of freedom is 12.71. With the 20% reserve applied, the interval is 14.0 to 30.7 min. The lower bound of the full-discharge interval falls just below the 18 min requirement. The data are therefore consistent with meeting the requirement, but they do not demonstrate it at 95% confidence.
 
@@ -640,59 +640,59 @@ These experiments do not yet show that the complete system is more efficient tha
 
 ## Documenting and Tracking Components
 
-The following register is populated from the current purchasing BOM. Additional major equipment referenced by the experiments is listed separately with provisional IDs so that the team can account for borrowed, supplied and previously acquired equipment. Blank fields must be completed from actual purchase and inventory records. Costs are extended line costs, not unit costs. The LiDAR price is carried over from the BOM pending confirmation of the replacement purchase price.
+The following register is populated from the current purchasing BOM. All items are stored in the Capstone Lab, Brown Hall, except personal equipment as noted. Additional major equipment referenced by the experiments is listed separately with provisional IDs so that the team can account for borrowed, supplied and previously acquired equipment. Blank fields must be completed from actual purchase and inventory records. Costs are extended line costs, not unit costs. The LiDAR price is carried over from the BOM pending confirmation of the replacement purchase price.
 
 | Item # | Description | Quantity | Vendor/Source | Order # / ID | Storage Location (Lab Station / Box #) | Date Acquired | Condition (New/Used) | Notes (Experiment Used, Damaged, Returned) | Cost ($) |
 |---|---|---:|---|---|---|---|---|---|---:|
-| I01 | USB-C to Micro-B cable | 1 | Adafruit |  | | | | | 3.50 |
-| I02 | Zero4U 4-port USB hub | 1 | UUGear |  | | | | | 9.95 |
-| I03 | PETG-CF filament | 2 | ELEGOO |  | | | | | 37.98 |
-| I04 | TPU flexible filament | 1 | OVERTURE |  | | | | | 22.99 |
-| I05 | 5-inch HDMI touchscreen | 1 | XYGStudy |  | | | | | 49.99 |
-| I06 | Double-sided perfboard | 1 | PATIKIL |  | | | | | 7.29 |
-| I07 | Tactile pushbutton assortment | 1 | TWTADE |  | | | | | 8.99 |
-| I08 | Heat shrink kit | 1 | Ginsco |  | | | | | 8.49 |
-| I09 | M2/M3 standoff kit | 1 | FOSA Store |  | | | | | 12.99 |
-| I10 | SunnySky V4008 380KV brushless motor | 4 | Buddy RC |  | | | | | 247.96 |
-| I11 | PM02 V3 power module | 1 | Holybro |  | | | | | 24.99 |
-| I12 | 1.25 mm connector kit | 1 | YUYING |  | | | | | 10.99 |
-| I13 | 5A BEC distribution board | 1 | TFBEJUMILT |  | | | | | 45.89 |
-| I14 | DYS 40A 2–6S brushless ESC | 4 | DYSRC |  | | | | | 85.60 |
-| I15 | 6S 8000mAh battery | 1 | Tattu G |  | | | | | 161.99 |
-| I16 | 5000mAh USB-C power bank | 1 | Nitecore |  | | | | | 39.95 |
-| I17 | SLAMTEC RPLIDAR C1 2D LiDAR (Amazon ASIN B0CMTXV5RC) | 1 | Amazon; seller to confirm | ASIN B0CMTXV5RC | | | | | 74.99 |
-| I18 | SPDT toggle switch | 1 | E-Switch |  | | | | | 2.93 |
-| I19 | 2-axis analog joystick | 2 | Adafruit |  | | | | | 11.90 |
-| I20 | MCP3008 10-bit SPI ADC | 1 | Microchip Technology |  | | | | | 3.12 |
-| I21 | Panel-mount USB-C cable | 1 | Adafruit |  | | | | | 4.95 |
-| I22 | USB-A to Micro-B cable | 1 | CVILUX USA |  | | | | | 1.18 |
-| I23 | M2.5 × 10 mm screws | 1 |  |  | | | | | 6.13 |
-| I24 | M2.5 × 12 mm screws | 1 |  |  | | | | | 6.13 |
-| I25 | M2.5 nylon locknuts | 1 |  |  | | | | | 8.62 |
-| I26 | M4 × 20 mm screws | 1 |  |  | | | | | 6.88 |
-| I27 | M4 nylon locknuts | 1 |  |  | | | | | 4.92 |
-| I28 | Stainless hex standoff | 8 |  |  | | | | | 36.96 |
-| I29 | 8-32 × 9/16 in screws | 1 |  |  | | | | | 3.55 |
-| I30 | 8-32 nylon locknuts | 1 |  |  | | | | | 3.90 |
-| I31 | 8-32 × 11/16 in screws | 1 |  |  | | | | | 12.53 |
-| I32 | Micro USB OTG cable | 1 | Tech Cabin |  | | | | | 17.69 |
-| I33 | 8A UBEC 5V/6V | 1 | HENGE |  | | | | | 15.46 |
-| I34 | 13×5 propellers, MR (CCW) / MRP (CW) | | | | | | | E1–E4. Broken in the 11-09 flip; chipped set replaced 11-17; left pair replaced after the 11-19 landing tip-over. Verify count on hand | |
-| I35 | Measuring tape | | | | | | | Verify acquisition and condition | |
-| I36 | Pixhawk 2.4.8 flight controller (clone), ArduCopter 4.7.1. Replaces the Pixhawk 6C Mini in the design | 1 | | | | | Used | E1–E4, failsafe. Micro-USB port broken (11-21); use telemetry or SD card | |
-| I37 | MicoAir MTF-01P optical flow + rangefinder. Replaces the Holybro H-Flow in the design | 1 | MicoAir | | | | | E1, E2 | |
-| I38 | Laptop with pymavlink flight scripts (hover_test.py) and Mission Planner | 1 | Team member | | | | Used | E1–E4, failsafe. Personal equipment | |
-| I39 | Beyerdynamic MM 1 microphone | | | | | | | Verify acquisition and condition | |
-| I40 | Xvive P1 phantom power supply | | | | | | | Verify acquisition and condition | |
-| I41 | Shure wireless transmitter | | | | | | | Verify acquisition and condition | |
-| I42 | Shure wireless receiver | | | | | | | Verify acquisition and condition | |
-| I43 | Ground station with Smaart | | | | | | | Verify acquisition and condition | |
-| I44 | Assembled custom frame/aircraft | | | | | | | Verify acquisition and condition | |
-| I45 | Raspberry Pi Zero 2 WH | | | | | | | Verify acquisition and condition | |
-| I46 | Holybro SiK telemetry radio kit | | | | | | | Verify acquisition and condition | |
-| I47 | Teensy 4.1 and Audio Shield (design equipment; status to confirm) | | | | | | | Verify acquisition and condition | |
-| I48 | THAT1510/THAT1646 circuitry (design equipment; status to confirm) | | | | | | | Verify acquisition and condition | |
-| I49 | Holybro M8N GPS module (u-blox NEO-M8N) | 1 | Holybro | | | | | E1, E2 (speed check and comparison only) | |
+| I01 | USB-C to Micro-B cable | 1 | Adafruit | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 3.50 |
+| I02 | Zero4U 4-port USB hub | 1 | UUGear | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 9.95 |
+| I03 | PETG-CF filament | 2 | ELEGOO | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 37.98 |
+| I04 | TPU flexible filament | 1 | OVERTURE | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 22.99 |
+| I05 | 5-inch HDMI touchscreen | 1 | XYGStudy | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 49.99 |
+| I06 | Double-sided perfboard | 1 | PATIKIL | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 7.29 |
+| I07 | Tactile pushbutton assortment | 1 | TWTADE | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 8.99 |
+| I08 | Heat shrink kit | 1 | Ginsco | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 8.49 |
+| I09 | M2/M3 standoff kit | 1 | FOSA Store | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 12.99 |
+| I10 | SunnySky V4008 380KV brushless motor | 4 | Buddy RC | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 247.96 |
+| I11 | PM02 V3 power module | 1 | Holybro | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 24.99 |
+| I12 | 1.25 mm connector kit | 1 | YUYING | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 10.99 |
+| I13 | 5A BEC distribution board | 1 | TFBEJUMILT | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 45.89 |
+| I14 | DYS 40A 2–6S brushless ESC | 4 | DYSRC | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 85.60 |
+| I15 | 6S 8000mAh battery | 1 | Tattu G | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 161.99 |
+| I16 | 5000mAh USB-C power bank | 1 | Nitecore | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 39.95 |
+| I17 | SLAMTEC RPLIDAR C1 2D LiDAR (Amazon ASIN B0CMTXV5RC) | 1 | Amazon; seller to confirm | ASIN B0CMTXV5RC | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 74.99 |
+| I18 | SPDT toggle switch | 1 | E-Switch | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 2.93 |
+| I19 | 2-axis analog joystick | 2 | Adafruit | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 11.90 |
+| I20 | MCP3008 10-bit SPI ADC | 1 | Microchip Technology | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 3.12 |
+| I21 | Panel-mount USB-C cable | 1 | Adafruit | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 4.95 |
+| I22 | USB-A to Micro-B cable | 1 | CVILUX USA | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 1.18 |
+| I23 | M2.5 × 10 mm screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 6.13 |
+| I24 | M2.5 × 12 mm screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 6.13 |
+| I25 | M2.5 nylon locknuts | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 8.62 |
+| I26 | M4 × 20 mm screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 6.88 |
+| I27 | M4 nylon locknuts | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 4.92 |
+| I28 | Stainless hex standoff | 8 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 36.96 |
+| I29 | 8-32 × 9/16 in screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 3.55 |
+| I30 | 8-32 nylon locknuts | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 3.90 |
+| I31 | 8-32 × 11/16 in screws | 1 |  | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 12.53 |
+| I32 | Micro USB OTG cable | 1 | Tech Cabin | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 17.69 |
+| I33 | 8A UBEC 5V/6V | 1 | HENGE | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | | 15.46 |
+| I34 | 13×5 propellers, MR (CCW) / MRP (CW) | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | E1–E4. Broken in the 11-09 flip; chipped set replaced 11-17; left pair replaced after the 11-19 landing tip-over. Verify count on hand | |
+| I35 | Measuring tape | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I36 | Pixhawk 2.4.8 flight controller (clone), ArduCopter 4.7.1. Replaces the Pixhawk 6C Mini in the design | 1 | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | Used | E1–E4, failsafe. Micro-USB port broken (11-21); use telemetry or SD card | |
+| I37 | MicoAir MTF-01P optical flow + rangefinder. Replaces the Holybro H-Flow in the design | 1 | MicoAir | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | E1, E2 | |
+| I38 | Laptop with pymavlink flight scripts (hover_test.py) and Mission Planner | 1 | Team member | [BERNIE ANSWER] | Personal equipment (team member) | [BERNIE ANSWER] | Used | E1–E4, failsafe. Personal equipment | |
+| I39 | Beyerdynamic MM 1 microphone | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I40 | Xvive P1 phantom power supply | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I41 | Shure wireless transmitter | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I42 | Shure wireless receiver | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I43 | Ground station with Smaart | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I44 | Assembled custom frame/aircraft | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I45 | Raspberry Pi Zero 2 WH | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I46 | Holybro SiK telemetry radio kit | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I47 | Teensy 4.1 and Audio Shield (design equipment; status to confirm) | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I48 | THAT1510/THAT1646 circuitry (design equipment; status to confirm) | | | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | Verify acquisition and condition | |
+| I49 | Holybro M8N GPS module (u-blox NEO-M8N) | 1 | Holybro | [BERNIE ANSWER] | Capstone Lab, Brown Hall | [BERNIE ANSWER] | | E1, E2 (speed check and comparison only) | |
 
 **Recorded purchasing BOM total:** $1,001.38. Additional equipment costs and any replacement price adjustment are not included.
 
