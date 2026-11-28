@@ -821,8 +821,8 @@ The following register is populated from the current purchasing BOM. All items a
 | I42 | Shure SLXD4 receiver | 1 | Audio program | | | | E5. Program-owned. | |
 | I43 | Smaart subscription and analysis station | 1 | Audio program (subscription) | | | | E5. Program-owned subscription. Computer ownership to confirm. | |
 | I44 | Assembled custom frame/aircraft | | | Capstone Lab, Brown Hall | 10/23/2026 | | Verify acquisition and condition | |
-| I45 | Raspberry Pi Zero 2 WH | | | Capstone Lab, Brown Hall | 10/23/2026 | | Verify acquisition and condition | |
-| I46 | Holybro SiK telemetry radio kit | | | Capstone Lab, Brown Hall | 10/23/2026 | | Verify acquisition and condition | |
+| I45 | Raspberry Pi Zero 2 WH | 1 | Sean Ike | Capstone Lab, Brown Hall | 10/23/2026 | | Good condition, personally owned | |
+| I46 | Holybro SiK telemetry radio kit | 1 | Sean Ike | Capstone Lab, Brown Hall | 10/23/2026 | | Good condition, personally owned | |
 | I47 | Teensy 4.1 and Audio Shield | 1 set | Bernie Friesel | | | | DSP prototype damaged during setup after buck converter polarity reversal. Personally funded and retained by Bernie. Shield condition to confirm. | |
 | I48 | Onboard DSP analog circuitry and ICs | 1 assembly | Bernie Friesel | | | | Built and personally funded by Bernie. Retained by Bernie. Output driver part and component condition to confirm. | |
 | I49 | Holybro M8N GPS module (u-blox NEO-M8N) | 1 | Holybro | Capstone Lab, Brown Hall | 10/23/2026 | | E1, E2 (speed check and comparison only) | |
