@@ -882,3 +882,12 @@ The following register is populated from the current purchasing BOM. All items a
 - **Experiment design:** Assisted in conducting the positional accuracy experiments by measuring the drone's displacement from its intended position using a measuring tape. Conducted flight endurance testing and recorded flight times and remaining battery percentages.
 - **Data analysis:** Organized and analyzed the positional accuracy data, calculated improvements following recalibration, and generated graphs and tables to illustrate the experimental results. Analyzed flight time data to estimate overall flight endurance.
 - **Reporting:** Contributed to writing and revising the experimental analysis report, including the positional accuracy results, flight endurance analysis, and graphical representations of the collected data.
+
+  **Mashoud Moussa Modi**
+
+- **Frame design and development:** Developed the original H-frame design concept for the drone, considering structural stability, weight distribution, component placement, and durability. Assisted in modeling and refining the frame in Fusion 360 to accommodate the drone's internal components and propulsion system.
+- **Build and integration:** Assisted in the 3D printing and fabrication of the drone frame using carbon fiber-reinforced PETG, helping bring the original design concept into a functional physical prototype.
+- **Experiment design and execution:** Assisted in conducting the autonomous positional accuracy experiments by measuring the displacement between the drone's actual landing position and its intended target using a measuring tape, both before and after optical-flow recalibration.
+- **Frame vibration and durability (Experiment 4):** Conducted the experimental evaluation of the frame's vibration, structural strength, stiffness, and durability. Evaluated vibration levels across flight tests, structural performance following impacts, finite element analysis (FEA) results, and frame mass against the original design requirements.
+- **Data analysis:** Analyzed the frame's experimental performance, identified areas for improvement, and evaluated opportunities to reduce frame weight while maintaining sufficient structural strength and durability.
+- **Reporting:** Contributed to writing and revising the experimental analysis report, with primary responsibility for Experiment 4 – Frame Vibration and Durability, including the experimental procedures, results, interpretation, limitations, and recommendations for future improvements.
